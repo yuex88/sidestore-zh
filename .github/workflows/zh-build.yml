@@ -1,0 +1,33 @@
+name: Build SideStore zh-Hans
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [zh-hans]
+
+jobs:
+  build:
+    name: Build unsigned SideStore IPA (zh-Hans)
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          submodules: recursive
+          fetch-depth: 1
+
+      - name: Show Xcode versions
+        run: |
+          ls /Applications | grep -i xcode || true
+          xcodebuild -version
+
+      - run: brew install ldid xcbeautify
+
+      - name: Build
+        run: |
+          python3 scripts/ci/workflow.py build
+          ls -la *.ipa
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: SideStore-zh-Hans-ipa
+          path: SideStore.ipa
