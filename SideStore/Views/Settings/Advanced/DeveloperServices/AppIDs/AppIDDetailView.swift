@@ -33,9 +33,9 @@ struct AppIDDetailView: View {
             Section(header: Text("App ID Metadata")) {
                 InfoRow(label: "Name", value: currentAppID.name)
                 InfoRow(label: "Bundle Identifier", value: currentAppID.bundleIdentifier)
-                InfoRow(label: "App ID (Identifier)", value: currentAppID.identifier)
+                InfoRow(label: "App ID（标识符）", value: currentAppID.identifier)
                 if let expiration = currentAppID.expirationDate {
-                    InfoRow(label: "Expiration Date", value: formatDate(expiration), valueColor: expiration < Date() ? .red : .primary)
+                    InfoRow(label: "到期日期", value: formatDate(expiration), valueColor: expiration < Date() ? .red : .primary)
                 }
             }
 
@@ -181,26 +181,26 @@ struct AppIDDetailView: View {
     private func displayName(for feature: Feature) -> String {
         switch feature {
         case .appGroups: return "App Groups"
-        case .gameCenter: return "Game Center"
-        case .inAppPurchase: return "In-App Purchase"
-        case .pushNotifications: return "Push Notifications"
-        case .interAppAudio: return "Inter-App Audio"
-        case .associatedDomains: return "Associated Domains"
-        case .dataProtection: return "Data Protection"
+        case .gameCenter: return "Game Center（游戏中心）"
+        case .inAppPurchase: return "App 内购买"
+        case .pushNotifications: return "推送通知"
+        case .interAppAudio: return "应用间音频"
+        case .associatedDomains: return "关联域名"
+        case .dataProtection: return "数据保护"
         case .siri: return "Siri"
         case .applePay: return "Apple Pay"
-        case .vpn: return "Personal VPN"
-        case .networkExtensions: return "Network Extensions"
+        case .vpn: return "个人 VPN"
+        case .networkExtensions: return "网络扩展"
         case .multipath: return "Multipath"
         case .hotspot: return "Hotspot"
-        case .nfc: return "NFC Tag Reading"
+        case .nfc: return "NFC 标签读取"
         case .classKit: return "ClassKit"
-        case .autoFillCredentialProvider: return "AutoFill Credential Provider"
-        case .accessWiFiInformation: return "Access WiFi Information"
-        case .wirelessAccessoryConfiguration: return "Wireless Accessory Config"
-        case .increasedMemoryLimit: return "Increased Memory Limit"
-        case .extendedVirtualAddressing: return "Extended Virtual Addressing"
-        case .increasedDebuggingMemoryLimit: return "Increased Debugging Memory Limit"
+        case .autoFillCredentialProvider: return "自动填充凭证提供方"
+        case .accessWiFiInformation: return "访问 WiFi 信息"
+        case .wirelessAccessoryConfiguration: return "无线配件配置"
+        case .increasedMemoryLimit: return "提高内存上限"
+        case .extendedVirtualAddressing: return "扩展虚拟寻址"
+        case .increasedDebuggingMemoryLimit: return "提高调试内存上限"
         default: return feature.rawValue
         }
     }

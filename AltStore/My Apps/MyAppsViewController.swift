@@ -1182,7 +1182,7 @@ private extension MyAppsViewController
     {
         TVWebFileTransferManager.shared.startImport(
             acceptedExtensions: ["ipa"],
-            title: "Sideload IPA",
+            title: "侧载 IPA",
             presentingVC: self
         ) { [weak self] fileURL in
             guard let fileURL = fileURL, let self else { return }
@@ -1770,7 +1770,7 @@ private extension MyAppsViewController
                 toast = ToastView(error: error, opensLog: false)
                 break
             case .success:
-                toast = ToastView(text: "Import Backup successful for \(installedApp.name)",
+                toast = ToastView(text: "\(installedApp.name) 备份导入成功",
                                   detailText: "Use 'Restore Backup' option to restore data from this imported backup")
             }
             DispatchQueue.main.async {
@@ -1871,7 +1871,7 @@ private extension MyAppsViewController
         
         self.present(documentPicker, animated: true, completion: nil)
         #else
-        TVWebFileTransferManager.shared.startExport(fileURL: backupURL, title: "Export App Backup", presentingVC: self)
+        TVWebFileTransferManager.shared.startExport(fileURL: backupURL, title: "导出应用备份", presentingVC: self)
         #endif
     }
     
@@ -1918,7 +1918,7 @@ private extension MyAppsViewController
         #else
         TVWebFileTransferManager.shared.startImport(
             acceptedExtensions: ["png", "jpg", "jpeg"],
-            title: "Upload Custom App Icon",
+            title: "上传自定义应用图标",
             presentingVC: self
         ) { [weak self] fileURL in
             guard let self = self, let fileURL = fileURL else { return }

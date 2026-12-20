@@ -59,7 +59,7 @@ struct ProfilePortalDetailView: View {
 
                 InfoRow(label: "UUID", value: profile.uuid.uuidString)
                 if let identifier = profile.identifier {
-                    InfoRow(label: "Identifier", value: identifier)
+                    InfoRow(label: "标识符", value: identifier)
                 }
                 if let profType = profile.profileType {
                     InfoRow(label: "Type", value: profType.displayName)
@@ -67,10 +67,10 @@ struct ProfilePortalDetailView: View {
                     InfoRow(label: "Type", value: rawType)
                 }
                 if let isTeam = profile.isTeamProfile {
-                    InfoRow(label: "Managed By", value: isTeam ? "Xcode (Team Profile)" : "Manual (Portal)")
+                    InfoRow(label: "管理者", value: isTeam ? "Xcode (Team Profile)" : "Manual (Portal)")
                 }
                 InfoRow(label: "Status", value: isExpired ? "Expired" : (profile.status ?? "Active"), valueColor: isExpired ? .red : .primary)
-                InfoRow(label: "Expiration Date", value: formatDate(profile.dateExpire), valueColor: isExpired ? .red : .primary)
+                InfoRow(label: "到期日期", value: formatDate(profile.dateExpire), valueColor: isExpired ? .red : .primary)
             }
 
             Section(header: Text("App ID Association"), footer: Text("Choose from registered team App IDs or specify a custom App ID / identifier.")) {

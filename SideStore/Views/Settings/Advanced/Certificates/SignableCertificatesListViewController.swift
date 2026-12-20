@@ -29,11 +29,11 @@ struct SignableCertificateRowView: View {
     
     private var statusText: String? {
         if isAppCert && isActiveGlobal {
-            return "Current App & Active Global"
+            return "当前应用与全局生效"
         } else if isAppCert {
-            return "Current App"
+            return "当前应用"
         } else if isActiveGlobal {
-            return "Active Global"
+            return "全局生效"
         }
         return nil
     }

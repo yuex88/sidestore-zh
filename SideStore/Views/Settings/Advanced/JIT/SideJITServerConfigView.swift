@@ -26,10 +26,10 @@ enum SideJITConnectionStatus: Equatable {
     
     var title: String {
         switch self {
-        case .disabled: return "Disabled"
+        case .disabled: return "已禁用"
         case .ready(let latency, _): return "Ready (\(latency) ms)"
-        case .discovering: return "Discovering Bonjour…"
-        case .checking: return "Checking Connection…"
+        case .discovering: return "正在发现 Bonjour…"
+        case .checking: return "正在检查连接…"
         case .disconnected: return "Unreachable"
         }
     }

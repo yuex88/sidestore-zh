@@ -901,7 +901,7 @@ struct ServiceDetailView: View {
             
             // Connection Info (Hostname, Addresses, Port, Type, Domain)
             Section(header: Text("Connection")) {
-                DetailRow(label: "Hostname", value: resolved.hostname, onCopy: copyWithFeedback)
+                DetailRow(label: "主机名", value: resolved.hostname, onCopy: copyWithFeedback)
                 
                 if !viewModel.resolvedAddressItems.isEmpty {
                     ForEach(viewModel.resolvedAddressItems) { item in
@@ -909,9 +909,9 @@ struct ServiceDetailView: View {
                     }
                 }
                 
-                DetailRow(label: "Port", value: "\(resolved.port)", onCopy: copyWithFeedback)
+                DetailRow(label: "端口", value: "\(resolved.port)", onCopy: copyWithFeedback)
                 DetailRow(label: "Type", value: resolved.type, onCopy: copyWithFeedback)
-                DetailRow(label: "Domain", value: resolved.domain, onCopy: copyWithFeedback)
+                DetailRow(label: "域名", value: resolved.domain, onCopy: copyWithFeedback)
             }
             
             // Interfaces
@@ -954,10 +954,10 @@ struct ServiceDetailView: View {
             if decodedModel != nil || osRecord != nil {
                 Section(header: Text("Device Info")) {
                     if let model = decodedModel {
-                        DetailRow(label: "Model", value: "\(model) (\(modelRecord ?? ""))", onCopy: copyWithFeedback)
+                        DetailRow(label: "型号", value: "\(model) (\(modelRecord ?? ""))", onCopy: copyWithFeedback)
                     }
                     if let os = osRecord {
-                        DetailRow(label: "OS Version", value: os, onCopy: copyWithFeedback)
+                        DetailRow(label: "系统版本", value: os, onCopy: copyWithFeedback)
                     }
                 }
             }

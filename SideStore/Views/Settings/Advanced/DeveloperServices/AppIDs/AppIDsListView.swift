@@ -107,7 +107,7 @@ struct AppIDsListView: View {
         }
         #if !os(tvOS)
         .listStyle(InsetGroupedListStyle())
-        .searchable(text: $searchText, placement: .navigationBarDrawer(displayMode: .automatic), prompt: "Search App IDs")
+        .searchable(text: $searchText, placement: .navigationBarDrawer(displayMode: .automatic), prompt: "搜索 App IDs")
         #else
         .listStyle(GroupedListStyle())
         #endif
@@ -183,7 +183,7 @@ struct AppIDsListView: View {
         let bundleID = appID.bundleIdentifier.isEmpty ? "" : " (\(appID.bundleIdentifier))"
 
         if viewModel.isPaidAccount {
-            return "Are you sure you want to delete \(name)\(bundleID)? This will also remove any associated provisioning profiles."
+            return "确定删除 \(name)\(bundleID)？关联的描述文件也会一并移除。"
         }
 
         var expiryNotice = "until it expires automatically after the remaining days of its usual 7-day validity."

@@ -23,22 +23,22 @@ struct MachOResourceViewer: View {
             if let parser = parser {
                 Section(header: Text("Binary Summary")) {
                     InfoRow(label: "Name", value: url.lastPathComponent)
-                    InfoRow(label: "Path", value: url.path)
-                    InfoRow(label: "Size", value: formatSize(url))
+                    InfoRow(label: "路径", value: url.path)
+                    InfoRow(label: "大小", value: formatSize(url))
 
                     let archs = parser.architectures()
-                    InfoRow(label: "Architectures", value: archs.isEmpty ? "Unknown" : archs.joined(separator: ", "))
+                    InfoRow(label: "架构", value: archs.isEmpty ? "Unknown" : archs.joined(separator: ", "))
 
                     if let platform = parser.platformType() {
-                        InfoRow(label: "Platform", value: platform)
+                        InfoRow(label: "平台", value: platform)
                     }
 
                     if let minOS = parser.minimumOSVersion() {
-                        InfoRow(label: "Min OS Version", value: minOS)
+                        InfoRow(label: "最低系统版本", value: minOS)
                     }
 
                     InfoRow(
-                        label: "Encrypted (DRM)",
+                        label: "已加密 (DRM)",
                         value: parser.isEncrypted() ? "Yes" : "No",
                         valueColor: parser.isEncrypted() ? .orange : .green
                     )
@@ -48,11 +48,11 @@ struct MachOResourceViewer: View {
                     }
 
                     if let teamID = parser.teamID() {
-                        InfoRow(label: "Team ID", value: teamID)
+                        InfoRow(label: "团队 ID", value: teamID)
                     }
 
                     if let entryOff = parser.entryPoint() {
-                        InfoRow(label: "Entry Point", value: String(format: "0x%llX", entryOff))
+                        InfoRow(label: "入口点", value: String(format: "0x%llX", entryOff))
                     }
 
                     let cdHashes = parser.getCDHashes()
@@ -136,7 +136,7 @@ struct MachOResourceViewer: View {
                 }
 
                 Section(header: Text("Raw Dump")) {
-                    NavigationLink(destination: ResourceTextViewer(title: "Mach-O Dump", explicitContent: dumpText)) {
+                    NavigationLink(destination: ResourceTextViewer(title: "Mach-O 转储", explicitContent: dumpText)) {
                         HStack {
                             Image(systemName: "doc.plaintext.fill")
                                 .foregroundColor(.blue)

@@ -46,9 +46,9 @@ class ConsoleLogViewModel: ObservableObject {
     var activeHeaderTitle: String {
         switch activeSource {
         case .console:
-            return "Console Log"
+            return "控制台日志"
         case .widget:
-            return "Widget Log"
+            return "小组件日志"
         case .imported(let url):
             return url.lastPathComponent
         }
@@ -288,7 +288,7 @@ public struct ConsoleLogView: View {
                     showShareSheet = true
                     #else
                     if let topVC = UIApplication.shared.topViewController() {
-                        TVWebFileTransferManager.shared.startExport(fileURL: viewModel.activeLogURL, title: "Export Log", presentingVC: topVC)
+                        TVWebFileTransferManager.shared.startExport(fileURL: viewModel.activeLogURL, title: "导出日志", presentingVC: topVC)
                     }
                     #endif
                 }) {
@@ -509,7 +509,7 @@ public struct ConsoleLogView: View {
             if viewModel.importedURL == nil {
                 SwiftUI.Button("Import Log...") {
                     if let topVC = UIApplication.shared.topViewController() {
-                        TVWebFileTransferManager.shared.startImport(acceptedExtensions: ["log", "txt"], title: "Import Log File", presentingVC: topVC) { fileURL in
+                        TVWebFileTransferManager.shared.startImport(acceptedExtensions: ["log", "txt"], title: "导入日志文件", presentingVC: topVC) { fileURL in
                             guard let fileURL = fileURL else { return }
                             viewModel.importLog(from: fileURL)
                         }

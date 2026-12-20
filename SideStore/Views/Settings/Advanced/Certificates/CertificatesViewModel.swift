@@ -21,9 +21,9 @@ enum PrivateKeyImportError: LocalizedError {
     
     var errorDescription: String? {
         switch self {
-        case .isCertificate:    return "The selected file is a certificate, not a private key."
-        case .invalidKey:       return "The input does not contain a valid private key."
-        case .conversionFailed: return "Failed to convert binary private key to PEM format."
+        case .isCertificate:    return "所选文件是证书，不是私钥。"
+        case .invalidKey:       return "输入中没有有效的私钥。"
+        case .conversionFailed: return "将二进制私钥转换为 PEM 格式失败。"
         }
     }
 }
@@ -506,8 +506,8 @@ class CertificatesViewModel: ObservableObject {
             let withKeys    = sorted.filter { self.hasPrivateKey(for: $0) }
             let withoutKeys = sorted.filter { !self.hasPrivateKey(for: $0) }
             var groups = [GroupedCertificates]()
-            if !withKeys.isEmpty    { groups.append(GroupedCertificates(name: "Public + Private Keys", certificates: withKeys)) }
-            if !withoutKeys.isEmpty { groups.append(GroupedCertificates(name: "Public Keys Only",      certificates: withoutKeys)) }
+            if !withKeys.isEmpty    { groups.append(GroupedCertificates(name: "公钥 + 私钥", certificates: withKeys)) }
+            if !withoutKeys.isEmpty { groups.append(GroupedCertificates(name: "仅公钥",      certificates: withoutKeys)) }
             return groups
         case .name:
             let grouped = Dictionary(grouping: sorted) { cert -> String in

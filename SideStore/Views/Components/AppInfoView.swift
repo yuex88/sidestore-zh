@@ -114,16 +114,16 @@ struct AppInfoView: View {
                 // Metadata Section
                 Section(header: Text("General Metadata")) {
                     InfoRow(label: "Status", value: installedApp.isActive ? "Active" : "Inactive", valueColor: installedApp.isActive ? .green : .red)
-                    InfoRow(label: "Version", value: installedApp.localizedVersion)
+                    InfoRow(label: "版本", value: installedApp.localizedVersion)
                     if let team = installedApp.team {
-                        InfoRow(label: "Team Name", value: team.name)
-                        InfoRow(label: "Team ID", value: team.identifier)
+                        InfoRow(label: "团队名称", value: team.name)
+                        InfoRow(label: "团队 ID", value: team.identifier)
                     }
-                    InfoRow(label: "Expiration Date", value: formatDate(provisioningProfile?.expirationDate ?? installedApp.expirationDate))
-                    InfoRow(label: "Refreshed Date", value: formatDate(provisioningProfile?.creationDate ?? installedApp.refreshedDate))
-                    InfoRow(label: "Installed Date", value: formatDate(installedApp.installedDate))
+                    InfoRow(label: "到期日期", value: formatDate(provisioningProfile?.expirationDate ?? installedApp.expirationDate))
+                    InfoRow(label: "刷新日期", value: formatDate(provisioningProfile?.creationDate ?? installedApp.refreshedDate))
+                    InfoRow(label: "安装日期", value: formatDate(installedApp.installedDate))
                     if let serialNumber = installedApp.certificateSerialNumber {
-                        InfoRow(label: "Certificate Serial", value: serialNumber)
+                        InfoRow(label: "证书序列号", value: serialNumber)
                     }
                     if let execName = infoPlist?["CFBundleExecutable"] as? String {
                         let execURL = appBundleURL.appendingPathComponent(execName)
@@ -143,7 +143,7 @@ struct AppInfoView: View {
                             InfoRow(label: "Executable", value: execName)
                         }
                     }
-                    InfoRow(label: "Uses Main Profile", value: installedApp.useMainProfile ? "Yes" : "No")
+                    InfoRow(label: "使用主描述文件", value: installedApp.useMainProfile ? "Yes" : "No")
                 }
                 
                 // Provisioning Profile Section
@@ -282,7 +282,7 @@ struct AppInfoView: View {
 
                 // Resources Section
                 Section(header: Text("Resources")) {
-                    NavigationLink(destination: BundleResourceBrowserView(rootURL: appBundleURL, title: "Bundle Contents")) {
+                    NavigationLink(destination: BundleResourceBrowserView(rootURL: appBundleURL, title: "Bundle 内容")) {
                         Text("Browse Bundle Contents")
                             .font(.subheadline)
                     }
@@ -346,14 +346,14 @@ struct ProvisioningProfileDetailView: View {
                 ProfileInfoRow(label: "Name", value: profile.name)
                 ProfileInfoRow(label: "UUID", value: profile.uuid.uuidString)
                 if let identifier = profile.identifier {
-                    ProfileInfoRow(label: "Identifier", value: identifier)
+                    ProfileInfoRow(label: "标识符", value: identifier)
                 }
-                ProfileInfoRow(label: "Team Name", value: profile.teamName)
-                ProfileInfoRow(label: "Team Identifier", value: profile.teamIdentifier)
-                ProfileInfoRow(label: "App Bundle ID", value: profile.bundleIdentifier)
-                ProfileInfoRow(label: "Created", value: formatDate(profile.creationDate))
-                ProfileInfoRow(label: "Expires", value: formatDate(profile.expirationDate))
-                ProfileInfoRow(label: "Free Developer Profile", value: profile.isFreeProvisioningProfile ? "Yes" : "No")
+                ProfileInfoRow(label: "团队名称", value: profile.teamName)
+                ProfileInfoRow(label: "团队标识符", value: profile.teamIdentifier)
+                ProfileInfoRow(label: "应用 Bundle ID", value: profile.bundleIdentifier)
+                ProfileInfoRow(label: "创建时间", value: formatDate(profile.creationDate))
+                ProfileInfoRow(label: "到期", value: formatDate(profile.expirationDate))
+                ProfileInfoRow(label: "免费开发者描述文件", value: profile.isFreeProvisioningProfile ? "Yes" : "No")
             }
             
             if !profile.certificates.isEmpty {
@@ -678,10 +678,10 @@ struct ExtensionInfoView: View {
 
                 InfoRow(label: "Name", value: bundleName)
                 InfoRow(label: "Bundle Identifier", value: bundleID)
-                InfoRow(label: "Version", value: versionStr)
+                InfoRow(label: "版本", value: versionStr)
 
                 if let minOS = plist?["MinimumOSVersion"] as? String {
-                    InfoRow(label: "Min iOS", value: minOS)
+                    InfoRow(label: "最低 iOS", value: minOS)
                 }
                 if let exec = plist?["CFBundleExecutable"] as? String, let extURL = extensionURL {
                     let execURL = extURL.appendingPathComponent(exec)
@@ -704,8 +704,8 @@ struct ExtensionInfoView: View {
 
                 // Dates from provisioning profile (ground truth)
                 if let profile = profile {
-                    InfoRow(label: "Profile Created", value: formatDate(profile.creationDate))
-                    InfoRow(label: "Profile Expires", value: formatDate(profile.expirationDate))
+                    InfoRow(label: "描述文件创建时间", value: formatDate(profile.creationDate))
+                    InfoRow(label: "描述文件到期", value: formatDate(profile.expirationDate))
                 }
             }
 
@@ -920,7 +920,7 @@ struct BundleInspectorView: View {
             Section(header: Text("Bundle Metadata")) {
                 InfoRow(label: "Name", value: displayName)
                 InfoRow(label: "Bundle ID", value: bundleID)
-                InfoRow(label: "Version", value: version)
+                InfoRow(label: "版本", value: version)
                 if let execName = infoPlist?["CFBundleExecutable"] as? String {
                     let execURL = bundleURL.appendingPathComponent(execName)
                     if FileManager.default.fileExists(atPath: execURL.path) && MachOParser.isMachOBinary(at: execURL) {
@@ -940,7 +940,7 @@ struct BundleInspectorView: View {
                     }
                 }
                 if let minOS = infoPlist?["MinimumOSVersion"] as? String {
-                    InfoRow(label: "Min iOS", value: minOS)
+                    InfoRow(label: "最低 iOS", value: minOS)
                 }
             }
 
@@ -993,7 +993,7 @@ struct BundleInspectorView: View {
 
             // Resources
             Section(header: Text("Resources")) {
-                NavigationLink(destination: BundleResourceBrowserView(rootURL: bundleURL, title: "Bundle Contents")) {
+                NavigationLink(destination: BundleResourceBrowserView(rootURL: bundleURL, title: "Bundle 内容")) {
                     Text("Browse Bundle Contents")
                         .font(.subheadline)
                 }

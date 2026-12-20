@@ -138,7 +138,7 @@ struct BackupAndRestoreView: View {
                     self.importFilePassword = ""
                     self.showingImportPasswordAlert = true
                 } catch {
-                    showAlert(title: "Import Error", message: error.localizedDescription)
+                    showAlert(title: "导入错误", message: error.localizedDescription)
                 }
             }
         }
@@ -203,7 +203,7 @@ struct BackupAndRestoreView: View {
             let includeApplePassword = alertVC.isIncludePasswordChecked
             
             guard !filePassword.isEmpty else {
-                showAlert(title: "Export Error", message: "File password cannot be empty.")
+                showAlert(title: "导出错误", message: "文件密码不能为空。")
                 return
             }
             
@@ -219,7 +219,7 @@ struct BackupAndRestoreView: View {
                     self.exportFileURL = fileURL
                 }
             } catch {
-                showAlert(title: "Export Error", message: error.localizedDescription)
+                showAlert(title: "导出错误", message: error.localizedDescription)
             }
         }
         
@@ -239,13 +239,13 @@ struct BackupAndRestoreView: View {
                 self.importedAccount = account
                 
                 if let pass = account.password, !pass.isEmpty {
-                    showAlert(title: "Account Imported", message: "Account \(account.email) imported successfully!")
+                    showAlert(title: "账户已导入", message: "账户 \(account.email) 导入成功！")
                 } else {
                     self.applePasswordInput = ""
                     self.showingApplePasswordAlert = true
                 }
             } catch {
-                showAlert(title: "Import Error", message: error.localizedDescription)
+                showAlert(title: "导入错误", message: error.localizedDescription)
             }
         }
     }
@@ -253,7 +253,7 @@ struct BackupAndRestoreView: View {
     private func performAppleSignIn() {
         guard let account = importedAccount, !applePasswordInput.isEmpty else { return }
         AuthManager.shared.password = applePasswordInput
-        showAlert(title: "Account Imported", message: "Account \(account.email) imported successfully!")
+        showAlert(title: "账户已导入", message: "账户 \(account.email) 导入成功！")
     }
 
     private func showAlert(title: String, message: String) {
@@ -303,7 +303,7 @@ struct DocumentPickerView: UIViewControllerRepresentable {
         DispatchQueue.main.async {
             TVWebFileTransferManager.shared.startImport(
                 contentTypes: contentTypes,
-                title: "Import File",
+                title: "导入文件",
                 presentingVC: vc
             ) { url in
                 onPick(url)

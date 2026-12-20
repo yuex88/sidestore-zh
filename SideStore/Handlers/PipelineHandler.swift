@@ -181,7 +181,7 @@ final class PipelineHandler: PipelineExecutionHandler,
         await withCheckedContinuation { continuation in
             Task { @MainActor in
                 let alert = UIAlertController(
-                    title: "Finish Refresh",
+                    title: "完成刷新",
                     message: """
                     To finish refreshing, SideStore must be moved to the background. To do this, you can either go to the Home Screen manually or by hitting Continue. Please reopen SideStore after doing this.
                     """,
@@ -518,7 +518,7 @@ final class PipelineHandler: PipelineExecutionHandler,
                 #else
                 TVWebFileTransferManager.shared.startImport(
                     acceptedExtensions: ["png", "jpg", "jpeg"],
-                    title: "Upload Custom App Icon",
+                    title: "上传自定义应用图标",
                     presentingVC: presenter
                 ) { fileURL in
                     guard let fileURL = fileURL,

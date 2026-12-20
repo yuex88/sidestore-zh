@@ -68,11 +68,11 @@ struct PairingFileDetailView: View {
     private var titleText: String {
         switch mode {
         case .rppairing:
-            return "Remote Pairing File"
+            return "远程配对文件"
         case .lockdown:
-            return "Lockdown Pairing File"
+            return "Lockdown 配对文件"
         case .unknown:
-            return "Pairing File"
+            return "配对文件"
         }
     }
 
@@ -137,21 +137,21 @@ struct PairingFileDetailView: View {
                 .padding(.horizontal, 4)
 
             VStack(spacing: 0) {
-                metadataRow(label: "File Name", value: fileName)
+                metadataRow(label: "文件名", value: fileName)
                 divider
-                metadataRow(label: "Protocol Type", value: mode == .rppairing ? "RPPairing (Tunnel)" : "Lockdown")
+                metadataRow(label: "协议类型", value: mode == .rppairing ? "RPPairing (Tunnel)" : "Lockdown")
                 divider
                 metadataRow(label: "Status", value: isInstalled ? "Installed" : "Not Found", valueColor: isInstalled ? .green : .red)
                 if isInstalled {
                     divider
-                    metadataRow(label: "File Size", value: ByteCountFormatter.string(fromByteCount: fileSize, countStyle: .file))
+                    metadataRow(label: "文件大小", value: ByteCountFormatter.string(fromByteCount: fileSize, countStyle: .file))
                     if let created = creationDate {
                         divider
-                        metadataRow(label: "Date Created", value: formatDate(created))
+                        metadataRow(label: "创建日期", value: formatDate(created))
                     }
                     if let modified = modificationDate {
                         divider
-                        metadataRow(label: "Date Modified", value: formatDate(modified))
+                        metadataRow(label: "修改日期", value: formatDate(modified))
                     }
                 }
             }

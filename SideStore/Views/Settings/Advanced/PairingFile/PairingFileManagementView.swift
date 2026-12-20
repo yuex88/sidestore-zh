@@ -251,7 +251,7 @@ struct PairingFileManagementView: View {
                 divider
 
                 VStack(spacing: 0) {
-                    infoRow(label: "File Name", value: fileURL.lastPathComponent, isMonospaced: true)
+                    infoRow(label: "文件名", value: fileURL.lastPathComponent, isMonospaced: true)
                     divider
                     if proto == viewModel.activeProtocol || proto == viewModel.preferredProtocol {
                         protocolStatusRow(for: proto)
@@ -259,10 +259,10 @@ struct PairingFileManagementView: View {
                     }
                     if proto == .rppairing {
                         if let id = remoteRP?.identifier, !id.isEmpty {
-                            identifierRow(label: "Identifier", value: id, fieldKey: "rp_identifier")
+                            identifierRow(label: "标识符", value: id, fieldKey: "rp_identifier")
                             divider
                         }
-                        infoRow(label: "Key Material", value: (remoteRP?.publicKey != nil && remoteRP?.privateKey != nil) ? "Public & Private Keys OK" : "Incomplete Keys")
+                        infoRow(label: "密钥材料", value: (remoteRP?.publicKey != nil && remoteRP?.privateKey != nil) ? "Public & Private Keys OK" : "Incomplete Keys")
                         divider
                     } else {
                         if let sysBUID = lockdown?.systemBUID, !sysBUID.isEmpty {
@@ -274,7 +274,7 @@ struct PairingFileManagementView: View {
                             divider
                         }
                         if let udid = lockdown?.udid, !udid.isEmpty {
-                            identifierRow(label: "Hardware UDID", value: udid, fieldKey: "lockdown_udid")
+                            identifierRow(label: "硬件 UDID", value: udid, fieldKey: "lockdown_udid")
                             divider
                         }
                         if let wifi = lockdown?.wifiMACAddress, !wifi.isEmpty {
@@ -283,14 +283,14 @@ struct PairingFileManagementView: View {
                         }
                     }
 
-                    infoRow(label: "File Size", value: ByteCountFormatter.string(fromByteCount: fileSize, countStyle: .file))
+                    infoRow(label: "文件大小", value: ByteCountFormatter.string(fromByteCount: fileSize, countStyle: .file))
                     if let created = creationDate {
                         divider
-                        infoRow(label: "Date Created", value: formatDate(created))
+                        infoRow(label: "创建日期", value: formatDate(created))
                     }
                     if let mod = modDate {
                         divider
-                        infoRow(label: "Date Modified", value: formatDate(mod))
+                        infoRow(label: "修改日期", value: formatDate(mod))
                     }
                 }
             } else {
@@ -300,7 +300,7 @@ struct PairingFileManagementView: View {
                     VStack(spacing: 0) {
                         missingCardHeader(for: proto)
                         divider
-                        infoRow(label: "File Name", value: fileURL.lastPathComponent, isMonospaced: true)
+                        infoRow(label: "文件名", value: fileURL.lastPathComponent, isMonospaced: true)
                     }
                 }
                 .buttonStyle(.plain)

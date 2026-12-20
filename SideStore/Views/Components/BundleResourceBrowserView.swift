@@ -74,7 +74,7 @@ struct BundleResourceBrowserView: View {
         .navigationTitle(isSelecting
             ? (selectedURLs.isEmpty ? "Select Files" : "\(selectedURLs.count) selected")
             : title)
-        .searchable(text: $searchQuery, prompt: "Search files")
+        .searchable(text: $searchQuery, prompt: "搜索文件")
         .toolbar {
             // Trailing: Select / Done
             ToolbarItem(placement: .navigationBarTrailing) {
@@ -465,9 +465,9 @@ struct FullAppBundleView: View {
                 }()
 
                 InfoRow(label: "Bundle Identifier", value: bundleID)
-                InfoRow(label: "Version", value: versionStr)
+                InfoRow(label: "版本", value: versionStr)
                 if let minOS = plist?["MinimumOSVersion"] as? String {
-                    InfoRow(label: "Min iOS", value: minOS)
+                    InfoRow(label: "最低 iOS", value: minOS)
                 }
                 if let exec = plist?["CFBundleExecutable"] as? String {
                     let execURL = bundleURL.appendingPathComponent(exec)
@@ -541,7 +541,7 @@ struct FullAppBundleView: View {
 
             // Resources — recursive browser
             Section(header: Text("Resources")) {
-                NavigationLink(destination: BundleResourceBrowserView(rootURL: bundleURL, title: "Bundle Contents")) {
+                NavigationLink(destination: BundleResourceBrowserView(rootURL: bundleURL, title: "Bundle 内容")) {
                     Text("Browse Bundle Contents")
                         .font(.subheadline)
                 }

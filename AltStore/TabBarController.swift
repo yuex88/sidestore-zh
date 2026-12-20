@@ -143,10 +143,10 @@ final class TabBarController: UITabBarController
         {
             UserDefaults.standard.set(false, forKey: Self.tabGroupNoticeKey)
             
-            let alert = UIAlertController(title: "Sidebar tab group disabled",
-                                          message: "The grouped sidebar didn't work on the last launch (a crash or empty content), so it was switched off and flat tabs are used. Drag-to-reorder in the sidebar is unavailable.",
+            let alert = UIAlertController(title: "侧边栏标签组已禁用",
+                                          message: "上次启动时分组侧边栏未能正常工作（崩溃或内容为空），已关闭并改用平铺标签。侧边栏拖动排序不可用。",
                                           preferredStyle: .alert)
-            alert.addAction(UIAlertAction(title: "OK", style: .cancel))
+            alert.addAction(UIAlertAction(title: "好", style: .cancel))
             self.present(alert, animated: true)
         }
         

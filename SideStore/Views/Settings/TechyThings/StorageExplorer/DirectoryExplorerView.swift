@@ -24,7 +24,7 @@ public struct DirectoryExplorerView: View {
     private var folderSummaryString: String {
         let items = viewModel.filteredAndSortedItems
         if items.isEmpty {
-            return "0 items (Zero KB)"
+            return "0 项（0 KB）"
         }
         let folders = items.filter { $0.isDirectory }
         let files = items.filter { !$0.isDirectory }
@@ -96,7 +96,7 @@ public struct DirectoryExplorerView: View {
                 #else
                 .listStyle(.grouped)
                 #endif
-                .searchable(text: $viewModel.searchText, prompt: "Search files & folders")
+                .searchable(text: $viewModel.searchText, prompt: "搜索文件和文件夹")
             }
             
             // Bottom Status & Storage Information Bar + Selection Actions Bar

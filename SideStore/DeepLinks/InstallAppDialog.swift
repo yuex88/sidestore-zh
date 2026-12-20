@@ -18,12 +18,12 @@ public enum AppImportSourceMode: String, CaseIterable, Identifiable, Sendable {
     public var displayName: String {
         switch self {
         case .prompt:
-            return "Prompt User"
+            return "询问用户"
         case .files:
             #if !os(tvOS)
-            return "Files App"
+            return "文件 App"
             #else
-            return "Web Upload"
+            return "网页上传"
             #endif
         case .url:
             return "URL"

@@ -39,7 +39,7 @@ struct InstallIPAIntent: AppIntent, ProgressReportingIntent
     static var description = IntentDescription("Installs an IPA file with SideStore.")
     static var openAppWhenRun = false
 
-    @Parameter(title: "IPA File")
+    @Parameter(title: "IPA 文件")
     var ipaFile: IntentFile
 
     static var parameterSummary: some ParameterSummary {
@@ -114,7 +114,7 @@ struct RefreshAllAppsIntent: AppIntent, CustomIntentMigratedAppIntent, Predictab
     static var predictionConfiguration: some IntentPredictionConfiguration {
         IntentPrediction {
             DisplayRepresentation(
-                title: "Refresh All Apps",
+                title: "刷新所有应用",
                 subtitle: ""
             )
         }

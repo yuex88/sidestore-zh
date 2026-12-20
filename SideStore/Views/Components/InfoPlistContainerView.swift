@@ -186,7 +186,7 @@ struct InfoPlistTreeView: View {
         #else
         .listStyle(GroupedListStyle())
         #endif
-        .searchable(text: $searchQuery, prompt: "Search keys")
+        .searchable(text: $searchQuery, prompt: "搜索密钥")
     }
     
     private func filterNodes(_ nodes: [PlistNode], query: String) -> [PlistNode] {
@@ -590,10 +590,10 @@ struct InfoPlistSemanticView: View {
             // General Info — only show if app metadata is actually present in plist
             if hasAppMetadata {
                 Section(header: Text("General Info")) {
-                    SemanticValueRow(label: "App Name", value: appName)
+                    SemanticValueRow(label: "应用名称", value: appName)
                     SemanticValueRow(label: "Bundle Identifier", value: bundleID)
-                    SemanticValueRow(label: "Version", value: version)
-                    SemanticValueRow(label: "Minimum OS", value: minOS)
+                    SemanticValueRow(label: "版本", value: version)
+                    SemanticValueRow(label: "最低系统", value: minOS)
                 }
             }
             

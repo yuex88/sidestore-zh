@@ -163,7 +163,7 @@ struct DevicesListView: View {
         }
         #if !os(tvOS)
         .listStyle(InsetGroupedListStyle())
-        .searchable(text: $searchText, placement: .navigationBarDrawer(displayMode: .automatic), prompt: "Search Devices")
+        .searchable(text: $searchText, placement: .navigationBarDrawer(displayMode: .automatic), prompt: "搜索设备")
         #else
         .listStyle(GroupedListStyle())
         #endif
@@ -301,7 +301,7 @@ struct DevicesListView: View {
                         InfoRow(label: "Type", value: device.type.displayName)
                         InfoRow(label: "Status", value: device.status == "d" ? "Disabled" : "Active", valueColor: device.status == "d" ? .red : .green)
                         if let devID = device.deviceID, !devID.isEmpty {
-                            InfoRow(label: "Portal ID", value: devID)
+                            InfoRow(label: "门户 ID", value: devID)
                         }
                     }
 

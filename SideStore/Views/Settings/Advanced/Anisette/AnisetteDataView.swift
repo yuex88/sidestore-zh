@@ -94,12 +94,12 @@ class AnisetteDataViewModel: ObservableObject {
         )
         await AnisetteConfigManager.shared.saveConfig(config)
         updateRawEditableJSON()
-        showToast(text: "Saved configuration successfully.")
+        showToast(text: "配置保存成功。")
     }
     
     func saveRawJSON() async {
         guard let data = rawEditableJSON.data(using: .utf8) else {
-            showToast(text: "Encoding Failed", detailText: "Unable to encode JSON as UTF-8.")
+            showToast(text: "编码失败", detailText: "Unable to encode JSON as UTF-8.")
             return
         }
         
@@ -117,9 +117,9 @@ class AnisetteDataViewModel: ObservableObject {
             customXcodeVersion = config.customXcodeVersion ?? ""
             
             await AnisetteConfigManager.shared.saveConfig(config)
-            showToast(text: "JSON configuration saved successfully!")
+            showToast(text: "JSON 配置保存成功！")
         } catch {
-            showToast(text: "Invalid JSON Structure", error: error)
+            showToast(text: "JSON 结构无效", error: error)
         }
     }
     
@@ -136,7 +136,7 @@ class AnisetteDataViewModel: ObservableObject {
         customXcodeVersion = ""
         updateRawEditableJSON()
         await save()
-        showToast(text: "Reset to default configuration.")
+        showToast(text: "已重置为默认配置。")
     }
     
     func importJSON(url: URL) async {
@@ -162,9 +162,9 @@ class AnisetteDataViewModel: ObservableObject {
             customRoutingInfo = config.customRoutingInfo ?? ""
             customXcodeVersion = config.customXcodeVersion ?? ""
             updateRawEditableJSON()
-            showToast(text: "Imported successfully", detailText: url.lastPathComponent)
+            showToast(text: "导入成功", detailText: url.lastPathComponent)
         } catch {
-            showToast(text: "Import Failed", error: error)
+            showToast(text: "导入失败", error: error)
         }
     }
     
@@ -175,7 +175,7 @@ class AnisetteDataViewModel: ObservableObject {
             try data.write(to: tempURL, options: .atomic)
             return tempURL
         } catch {
-            showToast(text: "Export Failed", error: error)
+            showToast(text: "导出失败", error: error)
             return nil
         }
     }
@@ -207,16 +207,16 @@ class AnisetteDataViewModel: ObservableObject {
                 serverReturnedHeadersJSON = str
             }
             
-            showToast(text: "Fetched server config!", detailText: url.host)
+            showToast(text: "已获取服务器配置！", detailText: url.host)
         } catch {
-            showToast(text: "Fetch Failed", error: error)
+            showToast(text: "获取失败", error: error)
         }
     }
     
     func loadServerHeadersIntoOverrides() async {
         let serverHeaders = await AnisetteConfigManager.shared.loadServerHeaders()
         guard !serverHeaders.isEmpty else {
-            showToast(text: "No fetched headers found", detailText: "Fetch from server first.")
+            showToast(text: "未找到获取的请求头", detailText: "Fetch from server first.")
             return
         }
         
@@ -258,7 +258,7 @@ class AnisetteDataViewModel: ObservableObject {
         }
         
         await save()
-        showToast(text: "Loaded fetched data into overrides!")
+        showToast(text: "已将获取的数据载入覆盖项！")
     }
     
     func showToast(text: String, detailText: String? = nil, error: Error? = nil) {
@@ -303,7 +303,7 @@ struct AnisetteDataView: View {
                         
                         VStack(spacing: 0) {
                             headerFieldRow(
-                                title: "Client Info",
+                                title: "客户端信息",
                                 headerKey: "X-Mme-Client-Info",
                                 text: $viewModel.clientInfo,
                                 placeholder: AppConstants.Anisette.defaultClientInfo,
@@ -313,7 +313,7 @@ struct AnisetteDataView: View {
                             divider
                             
                             headerFieldRow(
-                                title: "User Agent",
+                                title: "用户代理",
                                 headerKey: "User-Agent",
                                 text: $viewModel.userAgent,
                                 placeholder: AppConstants.Anisette.defaultUserAgent,
@@ -330,16 +330,16 @@ struct AnisetteDataView: View {
                         
                         VStack(spacing: 0) {
                             headerFieldRow(
-                                title: "Device Identifier",
+                                title: "设备标识符",
                                 headerKey: "X-Mme-Device-Id",
                                 text: $viewModel.customDeviceID,
-                                placeholder: "System Generated Device UUID"
+                                placeholder: "系统生成的设备 UUID"
                             )
                             
                             divider
                             
                             headerFieldRow(
-                                title: "Local User ID",
+                                title: "本地用户 ID",
                                 headerKey: "X-Apple-I-MD-LU",
                                 text: $viewModel.customLocalUserID,
                                 placeholder: "0"
@@ -348,7 +348,7 @@ struct AnisetteDataView: View {
                             divider
                             
                             headerFieldRow(
-                                title: "Serial Number",
+                                title: "序列号",
                                 headerKey: "X-Apple-I-SRL-NO",
                                 text: $viewModel.customSerialNumber,
                                 placeholder: AppConstants.Anisette.defaultDeviceSerialNumber
@@ -357,7 +357,7 @@ struct AnisetteDataView: View {
                             divider
                             
                             headerFieldRow(
-                                title: "Routing Info",
+                                title: "路由信息",
                                 headerKey: "X-Apple-I-MD-RINFO",
                                 text: $viewModel.customRoutingInfo,
                                 placeholder: "17106176"
@@ -373,7 +373,7 @@ struct AnisetteDataView: View {
                         
                         VStack(spacing: 0) {
                             headerFieldRow(
-                                title: "Locale",
+                                title: "区域设置",
                                 headerKey: "X-Apple-Locale",
                                 text: $viewModel.customLocale,
                                 placeholder: "en_US"
@@ -382,17 +382,17 @@ struct AnisetteDataView: View {
                             divider
                             
                             headerFieldRow(
-                                title: "Time Zone",
+                                title: "时区",
                                 headerKey: "X-Apple-I-TimeZone",
                                 text: $viewModel.customTimeZone,
-                                placeholder: "e.g. UTC, EDT",
+                                placeholder: "如 UTC、EDT",
                                 autocapitalization: .allCharacters
                             )
                             
                             divider
                             
                             headerFieldRow(
-                                title: "Xcode Version",
+                                title: "Xcode 版本",
                                 headerKey: "X-Xcode-Version",
                                 text: $viewModel.customXcodeVersion,
                                 placeholder: "26.0 (26A242)"
@@ -408,25 +408,25 @@ struct AnisetteDataView: View {
                         
                         VStack(spacing: 0) {
                             infoTokenRow(
-                                title: "One-Time Password (OTP)",
+                                title: "一次性密码 (OTP)",
                                 headerKey: "X-Apple-I-MD",
-                                subtitle: "Signed HMAC token dynamically calculated by ADI engine per request"
+                                subtitle: "由 ADI 引擎按请求动态计算的签名 HMAC 令牌"
                             )
                             
                             divider
                             
                             infoTokenRow(
-                                title: "Machine ID",
+                                title: "机器 ID",
                                 headerKey: "X-Apple-I-MD-M",
-                                subtitle: "Hardware identifier computed from adi.pb and device identity"
+                                subtitle: "由 adi.pb 与设备身份计算的硬件标识符"
                             )
                             
                             divider
                             
                             infoTokenRow(
-                                title: "Client Time",
+                                title: "客户端时间",
                                 headerKey: "X-Apple-I-Client-Time",
-                                subtitle: "ISO8601 UTC timestamp locked to OTP generation time"
+                                subtitle: "锁定为 OTP 生成时间的 ISO8601 UTC 时间戳"
                             )
                         }
                         .background(Color.settingsRowBackground)
@@ -594,7 +594,7 @@ struct AnisetteDataView: View {
                             if let topVC = UIApplication.shared.topViewController() {
                                 TVWebFileTransferManager.shared.startImport(
                                     acceptedExtensions: ["json"],
-                                    title: "Import Anisette Client Config JSON",
+                                    title: "导入 Anisette 客户端配置 JSON",
                                     presentingVC: topVC
                                 ) { fileURL in
                                     guard let fileURL = fileURL else { return }
@@ -702,7 +702,7 @@ struct AnisetteDataView: View {
                     }
                 }
             case .failure(let error):
-                viewModel.showToast(text: "File Selection Failed", error: error)
+                viewModel.showToast(text: "选择文件失败", error: error)
             }
         }
         #endif

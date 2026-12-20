@@ -203,7 +203,7 @@ private struct CertPrivateKeyMenuItems: View {
         Group {
             if let signable = viewModel.getSignableCertificate(for: cert.serialNumber) {
                 SwiftUI.Button { CertificateExporter.copyPrivateKey(signable) } label: { Label("Copy pKey (.pem)", systemImage: "doc.on.doc") }
-                AdaptiveMenu(title: "Export Private Key", systemImage: "key") {
+                AdaptiveMenu(title: "导出私钥", systemImage: "key") {
                     SwiftUI.Button { CertificateExporter.sharePrivateKeyAsPEM(signable, onShare: { viewModel.shareURL = $0 }) { viewModel.errorMessage = $0 } } label: { Label("Export (.pem)", systemImage: "doc.text") }
                     SwiftUI.Button { CertificateExporter.sharePrivateKeyAsDER(signable, onShare: { viewModel.shareURL = $0 }) { viewModel.errorMessage = $0 } } label: { Label("Export (.der)", systemImage: "doc.text") }
                 }
@@ -212,7 +212,7 @@ private struct CertPrivateKeyMenuItems: View {
             Divider()
             
             SwiftUI.Button { CertificateExporter.copyPublicCertAsPEM(cert) { viewModel.errorMessage = $0 } } label: { Label("Copy pubK (.pem)", systemImage: "doc.on.doc") }
-            AdaptiveMenu(title: "Export Public Key", systemImage: "square.and.arrow.up") {
+            AdaptiveMenu(title: "导出公钥", systemImage: "square.and.arrow.up") {
                 SwiftUI.Button { CertificateExporter.sharePublicCertAsPEM(cert, onShare: { viewModel.shareURL = $0 }) { viewModel.errorMessage = $0 } } label: { Label("Export (.pem)", systemImage: "doc.text") }
                 SwiftUI.Button { CertificateExporter.sharePublicCertAsDER(cert, onShare: { viewModel.shareURL = $0 }) { viewModel.errorMessage = $0 } } label: { Label("Export (.der)", systemImage: "doc.text") }
             }
@@ -245,7 +245,7 @@ private struct CertPublicKeyMenuItems: View {
             Divider()
             
             SwiftUI.Button { CertificateExporter.copyPublicCertAsPEM(cert) { viewModel.errorMessage = $0 } } label: { Label("Copy pubK (.pem)", systemImage: "doc.on.doc") }
-            AdaptiveMenu(title: "Export Public Key", systemImage: "square.and.arrow.up") {
+            AdaptiveMenu(title: "导出公钥", systemImage: "square.and.arrow.up") {
                 SwiftUI.Button { CertificateExporter.sharePublicCertAsPEM(cert, onShare: { viewModel.shareURL = $0 }) { viewModel.errorMessage = $0 } } label: { Label("Export (.pem)", systemImage: "doc.text") }
                 SwiftUI.Button { CertificateExporter.sharePublicCertAsDER(cert, onShare: { viewModel.shareURL = $0 }) { viewModel.errorMessage = $0 } } label: { Label("Export (.der)", systemImage: "doc.text") }
             }

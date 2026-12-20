@@ -56,14 +56,14 @@ struct HealthCheckView: View {
             // Section 2: Core Dependencies
             Section(header: Text("Core Requirements")) {
                 DependencyRow(
-                    title: "Network Connectivity",
+                    title: "网络连接",
                     subtitle: viewModel.networkSatisfied == nil ? "Unknown" : (viewModel.isWifiSatisfied ? "Wi-Fi Active" : "No Connection"),
                     isSatisfied: viewModel.networkSatisfied
                 )
                 
                 if viewModel.connectionMode == .localVPN {
                     DependencyRow(
-                        title: "VPN Tunnel (utun)",
+                        title: "VPN 隧道 (utun)",
                         subtitle: viewModel.vpnSatisfied == nil ? "Unknown" : (viewModel.isUTunAvailable ? "Connected" : "Disconnected"),
                         isSatisfied: viewModel.vpnSatisfied
                     )
@@ -71,7 +71,7 @@ struct HealthCheckView: View {
                     if !viewModel.isRPPairing {
                         if #available(iOS 26.4, *) {
                             DependencyRow(
-                                title: "IPSec/IKEv2 Tunnel",
+                                title: "IPSec/IKEv2 隧道",
                                 subtitle: viewModel.ipsecSatisfied == nil ? "Unknown" : (viewModel.isIKEv2IPSecAvailable ? "Connected" : "Disconnected"),
                                 isSatisfied: viewModel.ipsecSatisfied
                             )
@@ -80,13 +80,13 @@ struct HealthCheckView: View {
                 }
                 
                 DependencyRow(
-                    title: "Device Reachability (Ping)",
+                    title: "设备可达性 (Ping)",
                     subtitle: viewModel.pingSatisfied == nil ? "Unknown" : (viewModel.isPingSuccessful ? "Reachable" : "Unreachable"),
                     isSatisfied: viewModel.pingSatisfied
                 )
                 
                 DependencyRow(
-                    title: "Pairing file",
+                    title: "配对文件",
                     subtitle: viewModel.isPairingFileVerified ? "Verified" : (viewModel.isPairingFileLoaded ? "Loaded (Connection down)" : "Unverified / Missing"),
                     isSatisfied: viewModel.pairingSatisfied
                 )
@@ -95,7 +95,7 @@ struct HealthCheckView: View {
             // Section 3: JIT Dependencies
             Section(header: Text("JIT Requirements")) {
                 DependencyRow(
-                    title: "Developer Disk Image (DDI)",
+                    title: "开发者磁盘映像 (DDI)",
                     subtitle: viewModel.isDDIMounted ? "Mounted" : "Not Mounted (JIT unavailable)",
                     isSatisfied: viewModel.ddiSatisfied,
                     isOptional: true
@@ -112,9 +112,9 @@ struct HealthCheckView: View {
                 }
                 
                 if viewModel.connectionMode == .localVPN {
-                    ConfigRow(label: "Tunnel Iface IP", value: viewModel.tunnelIfaceIp)
-                    ConfigRow(label: "Tunnel Peer IP", value: viewModel.tunnelPeerIp)
-                    ConfigRow(label: "Override Peer IP", value: viewModel.overrideTunnelPeerIp.isEmpty ? nil : viewModel.overrideTunnelPeerIp)
+                    ConfigRow(label: "隧道接口 IP", value: viewModel.tunnelIfaceIp)
+                    ConfigRow(label: "隧道对端 IP", value: viewModel.tunnelPeerIp)
+                    ConfigRow(label: "覆盖对端 IP", value: viewModel.overrideTunnelPeerIp.isEmpty ? nil : viewModel.overrideTunnelPeerIp)
                     HStack {
                         Text("Override Status")
                         Spacer()
@@ -128,7 +128,7 @@ struct HealthCheckView: View {
                             .foregroundColor(.secondary)
                     }
                 } else {
-                    ConfigRow(label: "Remote Endpoint IP", value: viewModel.remoteServerIp.isEmpty ? nil : viewModel.remoteServerIp)
+                    ConfigRow(label: "远程端点 IP", value: viewModel.remoteServerIp.isEmpty ? nil : viewModel.remoteServerIp)
                     HStack {
                         Text("Active Protocol")
                         Spacer()

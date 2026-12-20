@@ -173,7 +173,7 @@ struct ProfileManagementView: View {
             }
             #if !os(tvOS)
             .listStyle(InsetGroupedListStyle())
-            .searchable(text: $searchText, placement: .navigationBarDrawer(displayMode: .automatic), prompt: "Search Profiles")
+            .searchable(text: $searchText, placement: .navigationBarDrawer(displayMode: .automatic), prompt: "搜索描述文件")
             #else
             .listStyle(GroupedListStyle())
             #endif
@@ -384,7 +384,7 @@ struct ProfileManagementView: View {
         guard let topVC = presentingViewController ?? UIApplication.shared.topViewController() else { return }
         TVWebFileTransferManager.shared.startImport(
             acceptedExtensions: ["mobileprovision"],
-            title: "Import Provisioning Profile",
+            title: "导入描述文件",
             presentingVC: topVC
         ) { fileURL in
             guard let fileURL = fileURL else { return }
@@ -402,7 +402,7 @@ struct ProfileManagementView: View {
         guard let topVC = presentingViewController ?? UIApplication.shared.topViewController() else { return }
         TVWebFileTransferManager.shared.startExport(
             fileURL: fileURL,
-            title: "Export Provisioning Profile",
+            title: "导出描述文件",
             presentingVC: topVC,
             completion: nil
         )

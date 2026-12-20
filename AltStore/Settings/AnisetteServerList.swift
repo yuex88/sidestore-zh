@@ -99,7 +99,7 @@ final class AnisetteViewModel: ObservableObject {
                 }
                 group.addTask {
                     try await Task.sleep(nanoseconds: 5_000_000_000)
-                    throw URLError(.timedOut, userInfo: [NSLocalizedDescriptionKey: "Server list fetch timed out after 5 seconds."])
+                    throw URLError(.timedOut, userInfo: [NSLocalizedDescriptionKey: "获取服务器列表超时（5 秒）。"])
                 }
                 guard let result = try await group.next() else {
                     throw URLError(.timedOut)
@@ -115,11 +115,11 @@ final class AnisetteViewModel: ObservableObject {
             let isOnline = await AnisetteServersManager.shared.isPublicInternetAvailable()
             let msg: String
             if !isOnline {
-                msg = "No Internet Connection. Please check your Wi-Fi or cellular network."
+                msg = "无网络连接。请检查 Wi-Fi 或蜂窝网络。"
             } else if let urlErr = error as? URLError, urlErr.code == .timedOut {
-                msg = "Connection timed out (5s limit) while reaching '\(self.source)'."
+                msg = "连接 '\(self.source)' 超时（5 秒上限）。"
             } else {
-                msg = "Failed to fetch catalog from '\(self.source)': \(error.localizedDescription)"
+                msg = "从 '\(self.source)' 获取目录失败：\(error.localizedDescription)"
             }
 
             self.isNoInternet = !isOnline
@@ -143,7 +143,7 @@ final class AnisetteViewModel: ObservableObject {
             self.importedFileName = filename
             debugLog("AnisetteViewModel: Imported servers from data: \(filename)")
         } catch {
-            self.errorMessage = "Failed to import file: \(error.localizedDescription)"
+            self.errorMessage = "导入文件失败：\(error.localizedDescription)"
             debugLog("AnisetteViewModel: Import error: \(error)")
         }
     }
@@ -172,7 +172,7 @@ final class AnisetteViewModel: ObservableObject {
             self.items = resetItems
             debugLog("AnisetteViewModel: Reset catalog to original uncustomized state.")
         } catch {
-            self.errorMessage = "Failed to reset: \(error.localizedDescription)"
+            self.errorMessage = "重置失败：\(error.localizedDescription)"
             debugLog("AnisetteViewModel: Reset error: \(error)")
         }
     }
@@ -589,7 +589,7 @@ struct AnisetteServersView: View {
                         if let topVC = UIApplication.shared.topViewController() {
                             TVWebFileTransferManager.shared.startImport(
                                 acceptedExtensions: ["json"],
-                                title: "Import Anisette Servers JSON",
+                                title: "导入 Anisette 服务器 JSON",
                                 presentingVC: topVC
                             ) { fileURL in
                                 guard let fileURL = fileURL else { return }
@@ -671,7 +671,7 @@ struct AnisetteServersView: View {
             SwiftUI.Button("Export Current") {
                 Task {
                     if let url = await viewModel.exportCatalog(unmodified: false), let topVC = UIApplication.shared.topViewController() {
-                        TVWebFileTransferManager.shared.startExport(fileURL: url, title: "Export Anisette Servers JSON", presentingVC: topVC)
+                        TVWebFileTransferManager.shared.startExport(fileURL: url, title: "导出 Anisette 服务器 JSON", presentingVC: topVC)
                     }
                 }
             }
@@ -679,7 +679,7 @@ struct AnisetteServersView: View {
                 SwiftUI.Button("Export Original") {
                     Task {
                         if let url = await viewModel.exportCatalog(unmodified: true), let topVC = UIApplication.shared.topViewController() {
-                            TVWebFileTransferManager.shared.startExport(fileURL: url, title: "Export Anisette Servers JSON", presentingVC: topVC)
+                            TVWebFileTransferManager.shared.startExport(fileURL: url, title: "导出 Anisette 服务器 JSON", presentingVC: topVC)
                         }
                     }
                 }
@@ -708,11 +708,11 @@ struct AnisetteServersView: View {
                         pendingImportName = url.lastPathComponent
                         showingImportAlert = true
                     } catch {
-                        viewModel.errorMessage = "Failed to read file: \(error.localizedDescription)"
+                        viewModel.errorMessage = "读取文件失败：\(error.localizedDescription)"
                     }
                 }
             case .failure(let error):
-                viewModel.errorMessage = "Import failed: \(error.localizedDescription)"
+                viewModel.errorMessage = "导入失败：\(error.localizedDescription)"
             }
         }
         #endif

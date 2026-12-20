@@ -20,15 +20,15 @@ public enum OCSPValidationError: Error, LocalizedError {
     public var errorDescription: String? {
         switch self {
         case .expired:
-            return "The certificate has expired."
+            return "证书已过期。"
         case .revoked:
-            return "The certificate was revoked by Apple."
+            return "证书已被 Apple 吊销。"
         case .invalidCertificate:
-            return "Failed to parse the certificate data."
+            return "解析证书数据失败。"
         case .missingIntermediateCertificate:
-            return "Failed to fetch Apple WWDR intermediate certificate."
+            return "获取 Apple WWDR 中间证书失败。"
         case .ocspServerError(let message):
-            return "OCSP server error: \(message)"
+            return "OCSP 服务器错误：\(message)"
         }
     }
 }

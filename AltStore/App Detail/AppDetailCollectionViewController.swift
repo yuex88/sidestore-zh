@@ -207,8 +207,8 @@ private extension AppDetailCollectionViewController
             guard let self, #available(iOS 16, tvOS 16, *) else { return }
             
             cell.contentConfiguration = UIHostingConfiguration {
-                AppPermissionsCard(title: "Privacy",
-                                   description: "\(self.app.name) may request access to the following:",
+                AppPermissionsCard(title: "隐私",
+                                   description: "\(self.app.name) 可能请求以下权限：",
                                    tintColor: Color(uiColor: self.app.tintColor ?? .altPrimary),
                                    permissions: self.privacyPermissions)
             }

@@ -509,7 +509,7 @@ public struct InfoPlistCustomizationCoreView: View {
 
     private var identitySection: some View {
         VStack(alignment: .leading, spacing: 6) {
-            sectionHeader(title: "APP IDENTITY", icon: "app.badge.checkmark")
+            sectionHeader(title: "应用标识", icon: "app.badge.checkmark")
 
             VStack(spacing: 0) {
                 if currentTarget.isExtension {
@@ -621,7 +621,7 @@ public struct InfoPlistCustomizationCoreView: View {
 
     private var versionSection: some View {
         VStack(alignment: .leading, spacing: 6) {
-            sectionHeader(title: "VERSIONING", icon: "number")
+            sectionHeader(title: "版本", icon: "number")
 
             VStack(spacing: 0) {
                 HStack(spacing: 0) {
@@ -680,7 +680,7 @@ public struct InfoPlistCustomizationCoreView: View {
 
     private var capabilitiesSection: some View {
         VStack(alignment: .leading, spacing: 6) {
-            sectionHeader(title: "CAPABILITIES & SHARING", icon: "folder.badge.gearshape")
+            sectionHeader(title: "功能与共享", icon: "folder.badge.gearshape")
 
             VStack(spacing: 0) {
                 Toggle(isOn: $fileSharingEnabled) {
@@ -721,7 +721,7 @@ public struct InfoPlistCustomizationCoreView: View {
     private var advancedKeysSection: some View {
         VStack(alignment: .leading, spacing: 6) {
             HStack {
-                sectionHeader(title: "ALL RAW KEYS", icon: "ellipsis.curlybraces")
+                sectionHeader(title: "全部原始键", icon: "ellipsis.curlybraces")
                 Spacer()
                 SwiftUI.Button(action: {
                     withAnimation(.easeInOut(duration: 0.2)) {

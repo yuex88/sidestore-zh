@@ -54,9 +54,9 @@ struct WirelessPairTarget: Identifiable, Hashable {
     }
     
     var typeBadge: String {
-        if service.type.contains("manual-pairing") { return "Apple TV / Manual" }
-        if service.type.contains("pairable-host") { return "Pairable Host" }
-        if service.type.contains("remotepairing") { return "Remote Device" }
+        if service.type.contains("manual-pairing") { return "Apple TV / 手动" }
+        if service.type.contains("pairable-host") { return "可配对主机" }
+        if service.type.contains("remotepairing") { return "远程设备" }
         return BonjourDiscoveryManager.friendlyName(for: service.type) ?? service.type
     }
     

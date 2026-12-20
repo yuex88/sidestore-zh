@@ -72,11 +72,11 @@ struct CodeResourcesViewer: View {
         List {
             if isLoaded && parseError == nil {
                 Section(header: Text("Code Signature Seal")) {
-                    InfoRow(label: "File", value: url.lastPathComponent)
-                    InfoRow(label: "Total Sealed Files", value: "\(entries.count)")
-                    InfoRow(label: "Signing Rules", value: "\(rules.count)")
+                    InfoRow(label: "文件", value: url.lastPathComponent)
+                    InfoRow(label: "封存文件总数", value: "\(entries.count)")
+                    InfoRow(label: "签名规则", value: "\(rules.count)")
                     let hasV2 = rawPlist?["files2"] != nil
-                    InfoRow(label: "Format Version", value: hasV2 ? "Version 2 (SHA-256)" : "Version 1 (SHA-1)")
+                    InfoRow(label: "格式版本", value: hasV2 ? "Version 2 (SHA-256)" : "Version 1 (SHA-1)")
                 }
 
                 Section {
@@ -234,7 +234,7 @@ struct CodeResourcesViewer: View {
         .listStyle(GroupedListStyle())
         #endif
         .navigationTitle(url.lastPathComponent)
-        .searchable(text: $searchQuery, prompt: "Search sealed files or rules")
+        .searchable(text: $searchQuery, prompt: "搜索已封存文件或规则")
         .overlay(
             AppInfoToastView(isShowing: $isShowingToast, message: toastMessage)
         )

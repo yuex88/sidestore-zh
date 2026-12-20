@@ -61,43 +61,43 @@ struct CertificateDetailView: View {
             Section {
                 Section {
                     if let identifier = portalMetadata?.identifier ?? certificate.identifier {
-                        detailRowWithCopy(title: "Certificate ID", value: identifier, isCopied: $copiedIdentifier)
+                        detailRowWithCopy(title: "证书 ID", value: identifier, isCopied: $copiedIdentifier)
                     }
                     if let certType = portalMetadata?.certificateType ?? certificate.certificateType {
                         detailRow(title: "Certificate Type", value: certType)
                     }
                     if let typeName = portalMetadata?.certificateTypeName ?? certificate.certificateTypeName {
-                        detailRow(title: "Type Name", value: typeName)
+                        detailRow(title: "类型名称", value: typeName)
                     }
                     if let managed = portalMetadata?.isManaged ?? certificate.isManaged {
-                        detailRow(title: "Managed", value: managed ? "Yes (Xcode Cloud)" : "No")
+                        detailRow(title: "受管理", value: managed ? "Yes (Xcode Cloud)" : "No")
                     }
                     if let status = portalMetadata?.status ?? certificate.status {
                         detailRow(title: "Status", value: status)
                     }
                     if let platform = portalMetadata?.platform ?? certificate.platform {
-                        detailRow(title: "Platform", value: platform)
+                        detailRow(title: "平台", value: platform)
                     }
                     if let platformName = portalMetadata?.platformName ?? certificate.platformName {
-                        detailRow(title: "Platform Name", value: platformName)
+                        detailRow(title: "平台名称", value: platformName)
                     }
                     if let machineID = portalMetadata?.machineIdentifier ?? certificate.machineIdentifier {
-                        detailRow(title: "Machine ID", value: machineID)
+                        detailRow(title: "机器 ID", value: machineID)
                     }
                     if let createdBy = portalMetadata?.requesterFirstName ?? certificate.requesterFirstName {
-                        detailRow(title: "Created By", value: redactableValue(createdBy))
+                        detailRow(title: "创建者", value: redactableValue(createdBy))
                     }
                     if let email = portalMetadata?.requesterEmail ?? certificate.requesterEmail {
-                        detailRow(title: "Requester Email", value: redactableValue(email))
+                        detailRow(title: "请求者邮箱", value: redactableValue(email))
                     }
                     if let ownerName = portalMetadata?.ownerName ?? certificate.ownerName {
-                        detailRow(title: "Owner Name", value: redactableValue(ownerName))
+                        detailRow(title: "所有者名称", value: redactableValue(ownerName))
                     }
                     if let ownerId = portalMetadata?.ownerId ?? certificate.ownerId {
-                        detailRow(title: "Owner ID", value: redactableValue(ownerId))
+                        detailRow(title: "所有者 ID", value: redactableValue(ownerId))
                     }
                     if let autoRotation = portalMetadata?.autoRotationEnabled ?? certificate.autoRotationEnabled {
-                        detailRow(title: "Auto-Rotation", value: autoRotation ? "Enabled" : "Disabled")
+                        detailRow(title: "自动轮换", value: autoRotation ? "Enabled" : "Disabled")
                     }
                 } header: {
                     Text("Developer Portal Info")
@@ -107,11 +107,11 @@ struct CertificateDetailView: View {
             if let certData = certificate.data {
                 let details = parseCertificate(derData: certData)
                 Section {
-                    detailRow(title: "Version", value: details.version)
-                    detailRow(title: "Subject", value: redactableValue(details.subject))
-                    detailRow(title: "Issuer", value: details.issuer)
-                    detailRow(title: "Serial Number (hex)", value: details.serialHex)
-                    detailRow(title: "Serial Number (dec)", value: details.serialDec)
+                    detailRow(title: "版本", value: details.version)
+                    detailRow(title: "主题", value: redactableValue(details.subject))
+                    detailRow(title: "颁发者", value: details.issuer)
+                    detailRow(title: "序列号（十六进制）", value: details.serialHex)
+                    detailRow(title: "序列号（十进制）", value: details.serialDec)
                 } header: {
                     Text("X.509 Fields")
                 }
@@ -119,8 +119,8 @@ struct CertificateDetailView: View {
                 if let from = details.validFrom, let until = details.validUntil {
                     let stats = computeValidityStats(from: from, until: until)
                     Section {
-                        detailRow(title: "Valid From", value: formatDate(from))
-                        detailRow(title: "Valid Until", value: formatDate(until))
+                        detailRow(title: "有效期开始", value: formatDate(from))
+                        detailRow(title: "有效期至", value: formatDate(until))
                         
                         VStack(alignment: .leading, spacing: 6) {
                             HStack {
@@ -133,15 +133,15 @@ struct CertificateDetailView: View {
                                 .tint(.accentColor)
                         }
                         
-                        detailRow(title: "Validity Days", value: "Total: \(stats.totalDays), Elapsed: \(stats.elapsedDays), Remaining: \(stats.remainingDays)")
+                        detailRow(title: "有效天数", value: "Total: \(stats.totalDays), Elapsed: \(stats.elapsedDays), Remaining: \(stats.remainingDays)")
                     } header: {
                         Text("Validity Period")
                     }
                 }
                 
                 Section {
-                    detailRow(title: "Public Key", value: details.publicKeyType)
-                    detailRow(title: "Signature Algorithm", value: details.signatureAlgorithm)
+                    detailRow(title: "公钥", value: details.publicKeyType)
+                    detailRow(title: "签名算法", value: details.signatureAlgorithm)
                     
                     VStack(alignment: .leading, spacing: 4) {
                         HStack {
@@ -214,7 +214,7 @@ struct CertificateDetailView: View {
             }
             
             Section {
-                detailRow(title: "Has Private Key", value: signableCert != nil ? "Yes" : "No")
+                detailRow(title: "含私钥", value: signableCert != nil ? "Yes" : "No")
                 
                 if let privateKey = signableCert?.privateKey {
                     VStack(alignment: .leading, spacing: 8) {

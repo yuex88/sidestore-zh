@@ -58,7 +58,7 @@ struct DeveloperOptionsView: View {
                         .padding(.horizontal, 16)
                     
                     VStack(spacing: 0) {
-                        toggleRow(title: "Disable URL Response Caching", isOn: Binding(
+                        toggleRow(title: "禁用 URL 响应缓存", isOn: Binding(
                             get: { responseCachingDisabled },
                             set: { newValue in
                                 responseCachingDisabled = newValue
@@ -68,7 +68,7 @@ struct DeveloperOptionsView: View {
                         
                         divider
                         
-                        toggleRow(title: "Rotate Logs on Startup", isOn: Binding(
+                        toggleRow(title: "启动时轮换日志", isOn: Binding(
                             get: { isRotateLogsOnStartupEnabled },
                             set: { newValue in
                                 isRotateLogsOnStartupEnabled = newValue
@@ -82,7 +82,7 @@ struct DeveloperOptionsView: View {
                         
                         divider
                         
-                        toggleRow(title: "SideStore Verbose Logging", isOn: Binding(
+                        toggleRow(title: "SideStore 详细日志", isOn: Binding(
                             get: { isSideStoreVerboseLoggingEnabled },
                             set: { newValue in
                                 isSideStoreVerboseLoggingEnabled = newValue
@@ -108,7 +108,7 @@ struct DeveloperOptionsView: View {
                         
                         divider
                         
-                        toggleRow(title: "SideSign Verbose Logging", isOn: Binding(
+                        toggleRow(title: "SideSign 详细日志", isOn: Binding(
                             get: { isSideSignVerboseLoggingEnabled },
                             set: { newValue in
                                 isSideSignVerboseLoggingEnabled = newValue
@@ -119,7 +119,7 @@ struct DeveloperOptionsView: View {
                         
                         divider
                         
-                        toggleRow(title: "Minimuxer Verbose Logging", isOn: Binding(
+                        toggleRow(title: "Minimuxer 详细日志", isOn: Binding(
                             get: { isMinimuxerVerboseLoggingEnabled },
                             set: { newValue in
                                 isMinimuxerVerboseLoggingEnabled = newValue
@@ -130,7 +130,7 @@ struct DeveloperOptionsView: View {
                         
                         divider
                         
-                        toggleRow(title: "Operations Verbose Logging", isOn: Binding(
+                        toggleRow(title: "操作详细日志", isOn: Binding(
                             get: { isVerboseOperationsLoggingEnabled },
                             set: { newValue in
                                 isVerboseOperationsLoggingEnabled = newValue
@@ -294,7 +294,7 @@ struct DeveloperOptionsView: View {
                         
                         divider
                         
-                        toggleRow(title: "Wipe Database on Next Start", isOn: Binding(
+                        toggleRow(title: "下次启动时清除数据库", isOn: Binding(
                             get: { recreateDatabaseOnNextStart },
                             set: { newValue in
                                 recreateDatabaseOnNextStart = newValue
@@ -346,7 +346,7 @@ struct DeveloperOptionsView: View {
                         
                         divider
                         
-                        toggleRow(title: "Show WireGuard Settings", isOn: Binding(
+                        toggleRow(title: "显示 WireGuard 设置", isOn: Binding(
                             get: { alwaysShowWireGuardConfig },
                             set: { newValue in
                                 alwaysShowWireGuardConfig = newValue
@@ -465,7 +465,7 @@ struct DeveloperOptionsView: View {
                         .padding(.horizontal, 16)
                     
                     VStack(spacing: 0) {
-                        toggleRow(title: "Accept IPv6 Config", isOn: Binding(
+                        toggleRow(title: "接受 IPv6 配置", isOn: Binding(
                             get: { acceptIPv6ConnectionConfig },
                             set: { newValue in
                                 acceptIPv6ConnectionConfig = newValue
@@ -475,7 +475,7 @@ struct DeveloperOptionsView: View {
                         
                         divider
                         
-                        toggleRow(title: "Auto Retry RemotePairing Port", isOn: Binding(
+                        toggleRow(title: "自动重试 RemotePairing 端口", isOn: Binding(
                             get: { isAutoRetryRemotePairingPortEnabled },
                             set: { newValue in
                                 isAutoRetryRemotePairingPortEnabled = newValue

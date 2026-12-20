@@ -103,7 +103,7 @@ struct ExperimentalFeaturesView: View {
                         .padding(.horizontal, 16)
                     
                     VStack(spacing: 0) {
-                        toggleRow(title: "Sidebar Tab Group (drag to reorder)", isOn: Binding(
+                        toggleRow(title: "侧边栏标签组（拖动排序）", isOn: Binding(
                             get: { usesSidebarTabGroup },
                             set: { newValue in
                                 usesSidebarTabGroup = newValue
@@ -113,7 +113,7 @@ struct ExperimentalFeaturesView: View {
                         
                         divider
                         
-                        toggleRow(title: "Share Tab Order With Tab Bar", isOn: Binding(
+                        toggleRow(title: "与标签栏共享标签顺序", isOn: Binding(
                             get: { sharesTabOrder },
                             set: { newValue in
                                 sharesTabOrder = newValue
@@ -138,7 +138,7 @@ struct ExperimentalFeaturesView: View {
                         .padding(.horizontal, 16)
                     
                     VStack(spacing: 0) {
-                        toggleRow(title: "Enable Minimuxer Backend Hotswap", isOn: Binding(
+                        toggleRow(title: "启用 Minimuxer 后端热切换", isOn: Binding(
                             get: { isMinimuxerBackendHotswapEnabled },
                             set: { newValue in
                                 isMinimuxerBackendHotswapEnabled = newValue

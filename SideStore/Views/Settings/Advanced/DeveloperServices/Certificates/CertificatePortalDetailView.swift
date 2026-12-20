@@ -25,42 +25,42 @@ struct CertificatePortalDetailView: View {
         List {
             Section(header: Text("Certificate Details")) {
                 InfoRow(label: "Name", value: certificate.name)
-                InfoRow(label: "Serial Number", value: certificate.serialNumber)
+                InfoRow(label: "序列号", value: certificate.serialNumber)
                 if let identifier = certificate.identifier {
-                    InfoRow(label: "Certificate ID", value: identifier)
+                    InfoRow(label: "证书 ID", value: identifier)
                 }
                 if let certType = certificate.certificateType {
                     InfoRow(label: "Certificate Type", value: certType)
                 }
                 if let typeName = certificate.certificateTypeName {
-                    InfoRow(label: "Type Name", value: typeName)
+                    InfoRow(label: "类型名称", value: typeName)
                 }
                 if let managed = certificate.isManaged {
-                    InfoRow(label: "Managed", value: managed ? "Yes (Xcode Cloud)" : "No")
+                    InfoRow(label: "受管理", value: managed ? "Yes (Xcode Cloud)" : "No")
                 }
                 if let platform = certificate.platform {
-                    InfoRow(label: "Platform", value: platform)
+                    InfoRow(label: "平台", value: platform)
                 }
                 if let machineName = certificate.machineName {
-                    InfoRow(label: "Machine Name", value: machineName)
+                    InfoRow(label: "机器名称", value: machineName)
                 }
                 if let machineIdentifier = certificate.machineIdentifier {
-                    InfoRow(label: "Machine Identifier", value: machineIdentifier)
+                    InfoRow(label: "机器标识符", value: machineIdentifier)
                 }
                 if let createdBy = certificate.requesterFirstName {
-                    InfoRow(label: "Created By", value: createdBy)
+                    InfoRow(label: "创建者", value: createdBy)
                 }
                 if let email = certificate.requesterEmail {
-                    InfoRow(label: "Requester Email", value: email)
+                    InfoRow(label: "请求者邮箱", value: email)
                 }
                 if let teamName = viewModel.team?.name {
-                    InfoRow(label: "Team Name", value: teamName)
+                    InfoRow(label: "团队名称", value: teamName)
                 }
                 if let teamID = viewModel.team?.identifier {
-                    InfoRow(label: "Team Identifier", value: teamID)
+                    InfoRow(label: "团队标识符", value: teamID)
                 }
-                InfoRow(label: "Created Date", value: formatDate(certificate.creationDate))
-                InfoRow(label: "Expiration Date", value: formatDate(certificate.expiryDate), valueColor: isExpired ? .red : .primary)
+                InfoRow(label: "创建日期", value: formatDate(certificate.creationDate))
+                InfoRow(label: "到期日期", value: formatDate(certificate.expiryDate), valueColor: isExpired ? .red : .primary)
                 InfoRow(label: "Status", value: isExpired ? "Expired" : "Active", valueColor: isExpired ? .red : .green)
             }
 

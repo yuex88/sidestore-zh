@@ -118,8 +118,8 @@ struct UserCustomizationsView: View {
                     
                     VStack(spacing: 0) {
                         toggleRow(
-                            title: "On-Device Anisette",
-                            subtitle: "Run ADI emulation directly on device instead of remote servers",
+                            title: "设备端 Anisette",
+                            subtitle: "直接在设备上运行 ADI 模拟，不用远程服务器",
                             isOn: Binding(
                                 get: { useOnDeviceAnisette },
                                 set: { newValue in
@@ -210,7 +210,7 @@ struct UserCustomizationsView: View {
                         .padding(.horizontal, 16)
                     
                     VStack(spacing: 0) {
-                        toggleRow(title: "Disable All Verifications", isOn: Binding(
+                        toggleRow(title: "禁用全部验证", isOn: Binding(
                             get: { appVerificationDisabled },
                             set: { newValue in
                                 appVerificationDisabled = newValue
@@ -221,7 +221,7 @@ struct UserCustomizationsView: View {
                         divider
                         
                         Group {
-                            toggleRow(title: "Bundle Identifier Check", isOn: Binding(
+                            toggleRow(title: "Bundle 标识符检查", isOn: Binding(
                                 get: { isBundleIDVerificationEnabled },
                                 set: { newValue in
                                     isBundleIDVerificationEnabled = newValue
@@ -231,7 +231,7 @@ struct UserCustomizationsView: View {
                             
                             divider
                             
-                            toggleRow(title: "iOS Version Check", isOn: Binding(
+                            toggleRow(title: "iOS 版本检查", isOn: Binding(
                                 get: { isiOSVersionVerificationEnabled },
                                 set: { newValue in
                                     isiOSVersionVerificationEnabled = newValue
@@ -241,7 +241,7 @@ struct UserCustomizationsView: View {
                             
                             divider
                             
-                            toggleRow(title: "App Version Check", isOn: Binding(
+                            toggleRow(title: "App 版本检查", isOn: Binding(
                                 get: { isAppVersionVerificationEnabled },
                                 set: { newValue in
                                     isAppVersionVerificationEnabled = newValue
@@ -251,7 +251,7 @@ struct UserCustomizationsView: View {
                             
                             divider
                             
-                            toggleRow(title: "Checksum (SHA-256) Check", isOn: Binding(
+                            toggleRow(title: "校验和 (SHA-256) 检查", isOn: Binding(
                                 get: { isChecksumVerificationEnabled },
                                 set: { newValue in
                                     isChecksumVerificationEnabled = newValue
@@ -261,7 +261,7 @@ struct UserCustomizationsView: View {
                             
                             divider
                             
-                            toggleRow(title: "App File Size Check", isOn: Binding(
+                            toggleRow(title: "App 文件大小检查", isOn: Binding(
                                 get: { isFileSizeVerificationEnabled },
                                 set: { newValue in
                                     isFileSizeVerificationEnabled = newValue
@@ -271,7 +271,7 @@ struct UserCustomizationsView: View {
                             
                             divider
                             
-                            toggleRow(title: "Permission Checks", isOn: Binding(
+                            toggleRow(title: "权限检查", isOn: Binding(
                                 get: { !permissionCheckingDisabled },
                                 set: { newValue in
                                     permissionCheckingDisabled = !newValue
@@ -322,8 +322,8 @@ struct UserCustomizationsView: View {
                         divider
                         
                         toggleRow(
-                            title: "EMProxy (WireGuard) Server",
-                            subtitle: "Restart required to apply changes",
+                            title: "EMProxy (WireGuard) 服务器",
+                            subtitle: "需要重启才能生效",
                             isOn: Binding(
                                 get: { enableEMPforWireguard },
                                 set: { newValue in
@@ -390,7 +390,7 @@ struct UserCustomizationsView: View {
                         .padding(.horizontal, 16)
                     
                     VStack(spacing: 0) {
-                        toggleRow(title: "Enable Background Keepalive", isOn: Binding(
+                        toggleRow(title: "启用后台保活", isOn: Binding(
                             get: { isBackgroundServiceEnabled },
                             set: { newValue in
                                 isBackgroundServiceEnabled = newValue
@@ -604,8 +604,8 @@ struct UserCustomizationsView: View {
 
             VStack(spacing: 0) {
                 toggleRow(
-                    title: "Cellular Refresh",
-                    subtitle: "Automatically toggle cellular data via Shortcuts during refresh",
+                    title: "蜂窝网络刷新",
+                    subtitle: "刷新时通过快捷指令自动切换蜂窝数据",
                     isOn: Binding(
                         get: { isCellularRefreshEnabled },
                         set: { newValue in
@@ -618,8 +618,8 @@ struct UserCustomizationsView: View {
                 divider
 
                 textFieldRow(
-                    title: "Turn On Cellular Shortcut",
-                    subtitle: "Name of the shortcut in Apple Shortcuts app",
+                    title: "开启蜂窝网络快捷指令",
+                    subtitle: "Apple“快捷指令”应用中该快捷指令的名称",
                     placeholder: AppConstants.Shortcuts.defaultTurnOnDataShortcutName,
                     value: turnOnDataShortcutName,
                     onTap: openTurnOnShortcutDialog
@@ -628,8 +628,8 @@ struct UserCustomizationsView: View {
                 divider
 
                 textFieldRow(
-                    title: "Turn Off Cellular Shortcut",
-                    subtitle: "Name of the shortcut in Apple Shortcuts app",
+                    title: "关闭蜂窝网络快捷指令",
+                    subtitle: "Apple“快捷指令”应用中该快捷指令的名称",
                     placeholder: AppConstants.Shortcuts.defaultTurnOffDataShortcutName,
                     value: turnOffDataShortcutName,
                     onTap: openTurnOffShortcutDialog
@@ -638,8 +638,8 @@ struct UserCustomizationsView: View {
                 divider
 
                 textFieldRow(
-                    title: "Turn On Base Delay",
-                    subtitle: "Base wait time after turning on data (seconds, ≥ 0)",
+                    title: "开启基础延迟",
+                    subtitle: "打开数据后的基本等待时间（秒，≥ 0）",
                     placeholder: String(AppConstants.Shortcuts.defaultTurnOnDataBaseDelay),
                     value: turnOnBaseDelayText,
                     unit: "s",
@@ -649,8 +649,8 @@ struct UserCustomizationsView: View {
                 divider
 
                 textFieldRow(
-                    title: "Turn Off Base Delay",
-                    subtitle: "Base wait time after turning off data (seconds, ≥ 0)",
+                    title: "关闭基础延迟",
+                    subtitle: "关闭数据后的基本等待时间（秒，≥ 0）",
                     placeholder: String(AppConstants.Shortcuts.defaultTurnOffDataBaseDelay),
                     value: turnOffBaseDelayText,
                     unit: "s",
@@ -678,8 +678,8 @@ struct UserCustomizationsView: View {
     private func openTurnOnShortcutDialog() {
         editingValueText = turnOnDataShortcutName
         editDialog = EditDialogState(
-            title: "Turn On Cellular Shortcut",
-            message: "Name of the shortcut in Apple Shortcuts app",
+            title: "开启蜂窝网络快捷指令",
+            message: "Apple“快捷指令”应用中该快捷指令的名称",
             placeholder: AppConstants.Shortcuts.defaultTurnOnDataShortcutName,
             keyboardType: .default,
             onSave: { newValue in
@@ -695,8 +695,8 @@ struct UserCustomizationsView: View {
     private func openTurnOffShortcutDialog() {
         editingValueText = turnOffDataShortcutName
         editDialog = EditDialogState(
-            title: "Turn Off Cellular Shortcut",
-            message: "Name of the shortcut in Apple Shortcuts app",
+            title: "关闭蜂窝网络快捷指令",
+            message: "Apple“快捷指令”应用中该快捷指令的名称",
             placeholder: AppConstants.Shortcuts.defaultTurnOffDataShortcutName,
             keyboardType: .default,
             onSave: { newValue in
@@ -712,8 +712,8 @@ struct UserCustomizationsView: View {
     private func openTurnOnBaseDelayDialog() {
         editingValueText = turnOnBaseDelayText
         editDialog = EditDialogState(
-            title: "Turn On Base Delay",
-            message: "Base wait time after turning on data (seconds, ≥ 0)",
+            title: "开启基础延迟",
+            message: "打开数据后的基本等待时间（秒，≥ 0）",
             placeholder: String(AppConstants.Shortcuts.defaultTurnOnDataBaseDelay),
             keyboardType: .decimalPad,
             onSave: { newValue in
@@ -732,8 +732,8 @@ struct UserCustomizationsView: View {
     private func openTurnOffBaseDelayDialog() {
         editingValueText = turnOffBaseDelayText
         editDialog = EditDialogState(
-            title: "Turn Off Base Delay",
-            message: "Base wait time after turning off data (seconds, ≥ 0)",
+            title: "关闭基础延迟",
+            message: "关闭数据后的基本等待时间（秒，≥ 0）",
             placeholder: String(AppConstants.Shortcuts.defaultTurnOffDataBaseDelay),
             keyboardType: .decimalPad,
             onSave: { newValue in
@@ -786,7 +786,7 @@ struct UserCustomizationsView: View {
                 .padding(.horizontal, 16)
             
             VStack(spacing: 0) {
-                toggleRow(title: "Customize Info.plist", isOn: Binding(
+                toggleRow(title: "自定义 Info.plist", isOn: Binding(
                     get: { customizeInfoPlist },
                     set: { newValue in
                         customizeInfoPlist = newValue
@@ -796,7 +796,7 @@ struct UserCustomizationsView: View {
                 
                 divider
                 
-                toggleRow(title: "Customize AppID", isOn: Binding(
+                toggleRow(title: "自定义 AppID", isOn: Binding(
                     get: { customizeInfoPlist ? true : customizeAppId },
                     set: { newValue in
                         customizeAppId = newValue
@@ -847,8 +847,8 @@ struct UserCustomizationsView: View {
                 divider
 
                 toggleRow(
-                    title: "Confirm App Installation",
-                    subtitle: "Prompt for confirmation before installing or importing an app",
+                    title: "确认安装 App",
+                    subtitle: "安装或导入应用前提示确认",
                     isOn: Binding(
                         get: { isInstallConfirmationEnabled },
                         set: { newValue in
@@ -861,8 +861,8 @@ struct UserCustomizationsView: View {
                 divider
 
                 toggleRow(
-                    title: "Clear Customizations on Uninstall",
-                    subtitle: "Reset assigned profiles, custom certificates, and metadata when an app is deleted",
+                    title: "卸载时清除自定义设置",
+                    subtitle: "删除应用时重置分配的描述文件、自定义证书与元数据",
                     isOn: Binding(
                         get: { isClearCustomizationsOnUninstallEnabled },
                         set: { newValue in
@@ -875,8 +875,8 @@ struct UserCustomizationsView: View {
                 divider
 
                 toggleRow(
-                    title: "Auto-Launch App After Install",
-                    subtitle: "Automatically open apps after installation completes",
+                    title: "安装后自动启动 App",
+                    subtitle: "安装完成后自动打开应用",
                     isOn: Binding(
                         get: { isAutoLaunchAppAfterInstallEnabled },
                         set: { newValue in
@@ -888,7 +888,7 @@ struct UserCustomizationsView: View {
                 
                 divider
                 
-                toggleRow(title: "Customize Entitlements", isOn: Binding(
+                toggleRow(title: "自定义权限项", isOn: Binding(
                     get: { customizeEntitlements },
                     set: { newValue in
                         customizeEntitlements = newValue
@@ -899,7 +899,7 @@ struct UserCustomizationsView: View {
                 divider
                 
                 toggleRow(
-                    title: "Auto-Fix AppGroup IDs",
+                    title: "自动修复 AppGroup ID",
                     subtitle: isFreeAccount ? "Required for free developer accounts" : "Automatically fix App Group casing mismatches",
                     isOn: Binding(
                         get: { isFreeAccount ? true : autoFixAppGroupIDs },
@@ -916,7 +916,7 @@ struct UserCustomizationsView: View {
 
                 toggleRow(
                     title: "Customize App Icon",
-                    subtitle: "Prompt to choose a custom icon before installing",
+                    subtitle: "安装前提示选择自定义图标",
                     isOn: Binding(
                         get: { customizeAppIcon },
                         set: { newValue in
@@ -929,8 +929,8 @@ struct UserCustomizationsView: View {
                 divider
 
                 toggleRow(
-                    title: "Customize Provisioning Profile",
-                    subtitle: "Prompt to select a provisioning profile before installing",
+                    title: "自定义描述文件",
+                    subtitle: "安装前提示选择描述文件",
                     isOn: Binding(
                         get: { customizeProvisioningProfile },
                         set: { newValue in
@@ -943,8 +943,8 @@ struct UserCustomizationsView: View {
                 divider
                 
                 toggleRow(
-                    title: "Prefer Resigned IPA",
-                    subtitle: "Prefer IPA (speed) vs App (storage) efficiency",
+                    title: "优先使用重签名的 IPA",
+                    subtitle: "优先 IPA（速度）还是 App（存储）效率",
                     isOn: Binding(
                         get: { preferResignedIPA },
                         set: { newValue in
@@ -956,7 +956,7 @@ struct UserCustomizationsView: View {
                 
                 divider
                 
-                toggleRow(title: "Export Resigned IPAs", isOn: Binding(
+                toggleRow(title: "导出已重签名的 IPA", isOn: Binding(
                     get: { isExportResignedAppEnabled },
                     set: { newValue in
                         isExportResignedAppEnabled = newValue
@@ -966,7 +966,7 @@ struct UserCustomizationsView: View {
                 
                 divider
                 
-                toggleRow(title: "Skip Uncopyable Backup Files", isOn: Binding(
+                toggleRow(title: "跳过无法复制的备份文件", isOn: Binding(
                     get: { skipNonCopyableFiles },
                     set: { newValue in
                         skipNonCopyableFiles = newValue
@@ -977,8 +977,8 @@ struct UserCustomizationsView: View {
                 divider
                 
                 toggleRow(
-                    title: "Prefer Sheet for Info.plist",
-                    subtitle: "Use sheet instead of dialog",
+                    title: "Info.plist 优先用 Sheet 显示",
+                    subtitle: "用表单代替对话框",
                     isOn: Binding(
                         get: { preferSheetForInfoPlistCustomization },
                         set: { newValue in
@@ -993,8 +993,8 @@ struct UserCustomizationsView: View {
                 divider
                 
                 toggleRow(
-                    title: "Prefer Sheet for Entitlements",
-                    subtitle: "Use sheet instead of dialog",
+                    title: "Entitlements 优先用 Sheet 显示",
+                    subtitle: "用表单代替对话框",
                     isOn: Binding(
                         get: { preferSheetForEntitlementsCustomization },
                         set: { newValue in

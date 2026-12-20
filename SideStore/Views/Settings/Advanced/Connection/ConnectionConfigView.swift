@@ -79,15 +79,15 @@ struct ConnectionConfigView: View {
                 if draftUseLocalVPN {
                     Section(header: Text("Auto Discovered from network")) {
                         Group {
-                            networkConfigRow(label: "Tunnel IP", text: Binding<String?>(get: { config.formattedTunnelIface }, set: { _ in }), editable: false)
-                            networkConfigRow(label: "Device IP", text: Binding<String?>(get: { config.formattedTunnelPeer }, set: { _ in }), editable: false)
+                            networkConfigRow(label: "隧道 IP", text: Binding<String?>(get: { config.formattedTunnelIface }, set: { _ in }), editable: false)
+                            networkConfigRow(label: "设备 IP", text: Binding<String?>(get: { config.formattedTunnelPeer }, set: { _ in }), editable: false)
                             if minimuxer.gateway.pairingFileType == .rppairing {
-                                networkConfigRow(label: "RemotePair Port", text: Binding<String?>(get: { String(remotePairingPortCache) }, set: { _ in }), editable: false)
+                                networkConfigRow(label: "RemotePair 端口", text: Binding<String?>(get: { String(remotePairingPortCache) }, set: { _ in }), editable: false)
                             }
                             if config.overrideTunnelPeerIp.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
                                 let hasDiscoveredPeer = config.tunnelPeerIp != nil && !config.tunnelPeerIp!.isEmpty
                                 networkConfigRow(
-                                    label: "Reachable",
+                                    label: "可达",
                                     text: Binding<String?>(get: { hasDiscoveredPeer ? config.tunnelPeerActive.rawValue : "N/A" }, set: { _ in }),
                                     editable: false,
                                     textColor: hasDiscoveredPeer ? (config.tunnelPeerActive == .yes ? .green : .red) : .gray
@@ -98,13 +98,13 @@ struct ConnectionConfigView: View {
                     
                     Section {
                         networkConfigRow(
-                            label: "Device IP",
+                            label: "设备 IP",
                             text: Binding<String?>(get: { draftOverrideTunnelPeerIp }, set: { draftOverrideTunnelPeerIp = $0 ?? "" }),
                             editable: true
                         )
                         if minimuxer.gateway.pairingFileType == .rppairing {
                             networkConfigRow(
-                                label: "RemotePair Port",
+                                label: "RemotePair 端口",
                                 text: Binding<String?>(get: { draftRemotePairingPortOverride }, set: { draftRemotePairingPortOverride = $0 ?? "" }),
                                 editable: true,
                                 isPort: true
@@ -129,20 +129,20 @@ struct ConnectionConfigView: View {
                 } else {
                     Section {
                         networkConfigRow(
-                            label: "Device IP",
+                            label: "设备 IP",
                             text: Binding<String?>(get: { draftRemoteServerIp }, set: { draftRemoteServerIp = $0 ?? "" }),
                             editable: true
                         )
                         if minimuxer.gateway.pairingFileType == .rppairing {
                             networkConfigRow(
-                                label: "RemotePair Port",
+                                label: "RemotePair 端口",
                                 text: Binding<String?>(get: { draftRemotePairingPortOverride }, set: { draftRemotePairingPortOverride = $0 ?? "" }),
                                 editable: true,
                                 isPort: true
                             )
                         }
                         networkConfigRow(
-                            label: "Reachable",
+                            label: "可达",
                             text: Binding<String?>(get: { config.remoteActive.rawValue }, set: { _ in }),
                             editable: false,
                             textColor: config.remoteActive == .yes ? .green : .red
@@ -160,12 +160,12 @@ struct ConnectionConfigView: View {
                 if UserDefaults.standard.enableEMPforWireguard || UserDefaults.standard.alwaysShowWireGuardConfig {
                     Section {
                         networkConfigRow(
-                            label: "Bind Host / IP",
+                            label: "绑定主机 / IP",
                             text: Binding<String?>(get: { draftWireGuardServerHost }, set: { draftWireGuardServerHost = $0 ?? "" }),
                             editable: true
                         )
                         networkConfigRow(
-                            label: "Bind Port",
+                            label: "绑定端口",
                             text: Binding<String?>(get: { draftWireGuardServerPort }, set: { draftWireGuardServerPort = $0 ?? "" }),
                             editable: true,
                             isPort: true
@@ -272,23 +272,23 @@ struct ConnectionConfigView: View {
             let overridePeer = draftOverrideTunnelPeerIp.trimmingCharacters(in: .whitespacesAndNewlines)
             if !overridePeer.isEmpty && isIPv6Address(overridePeer) {
                 guard acceptIPv6 else {
-                    return "IPv6 addresses are not supported for Device IP unless 'Accept IPv6 Config' is enabled in Developer Options."
+                    return "设备 IP 不支持 IPv6 地址，除非在开发者选项中启用“接受 IPv6 配置”。"
                 }
                 guard isValidIPv6Address(overridePeer) else {
-                    return "Invalid IPv6 address for Device IP."
+                    return "设备 IP 的 IPv6 地址无效。"
                 }
             }
         } else {
             let remoteIp = draftRemoteServerIp.trimmingCharacters(in: .whitespacesAndNewlines)
             guard !remoteIp.isEmpty else {
-                return "Device IP is mandatory for Remote Endpoint mode."
+                return "远程端点模式必须填写设备 IP。"
             }
             if isIPv6Address(remoteIp) {
                 guard acceptIPv6 else {
-                    return "IPv6 addresses are not supported for Device IP unless 'Accept IPv6 Config' is enabled in Developer Options."
+                    return "设备 IP 不支持 IPv6 地址，除非在开发者选项中启用“接受 IPv6 配置”。"
                 }
                 guard isValidIPv6Address(remoteIp) else {
-                    return "Invalid IPv6 address for Device IP."
+                    return "设备 IP 的 IPv6 地址无效。"
                 }
             }
         }
@@ -296,25 +296,25 @@ struct ConnectionConfigView: View {
             let portStr = draftRemotePairingPortOverride.trimmingCharacters(in: .whitespacesAndNewlines)
             if !portStr.isEmpty {
                 guard let port = UInt16(portStr), port > 0 else {
-                    return "RemotePair Port must be a valid number between 1 and 65535 or left empty for auto-discovery."
+                    return "RemotePair 端口必须是 1 到 65535 的数字，或留空自动发现。"
                 }
             }
         }
         if UserDefaults.standard.enableEMPforWireguard || UserDefaults.standard.alwaysShowWireGuardConfig {
             let host = draftWireGuardServerHost.trimmingCharacters(in: .whitespaces)
             guard !host.isEmpty else {
-                return "Bind Host / IP cannot be empty."
+                return "绑定主机 / IP 不能为空。"
             }
             if isIPv6Address(host) {
                 guard acceptIPv6 else {
-                    return "IPv6 addresses are not supported for Bind Host / IP unless 'Accept IPv6 Config' is enabled in Developer Options."
+                    return "绑定主机 / IP 不支持 IPv6 地址，除非在开发者选项中启用“接受 IPv6 配置”。"
                 }
                 guard isValidIPv6Address(host) else {
-                    return "Invalid IPv6 address for Bind Host / IP."
+                    return "绑定主机 / IP 的 IPv6 地址无效。"
                 }
             }
             guard let port = UInt16(draftWireGuardServerPort), port > 0 else {
-                return "Bind Port must be a valid number between 1 and 65535."
+                return "绑定端口必须是 1 到 65535 的数字。"
             }
         }
         return nil

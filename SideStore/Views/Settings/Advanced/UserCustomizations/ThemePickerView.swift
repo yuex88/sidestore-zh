@@ -216,11 +216,11 @@ struct ThemePickerView: View {
                 .padding(.horizontal, 16)
 
             VStack(spacing: 0) {
-                metricRow(label: "HEX Code", value: uiColor.hexString)
+                metricRow(label: "HEX 代码", value: uiColor.hexString)
                 Rectangle().fill(Color.settingsDivider).frame(height: 0.5).padding(.horizontal, 16)
-                metricRow(label: "RGB Format", value: "R: \(rgb.r)  G: \(rgb.g)  B: \(rgb.b)")
+                metricRow(label: "RGB 格式", value: "R: \(rgb.r)  G: \(rgb.g)  B: \(rgb.b)")
                 Rectangle().fill(Color.settingsDivider).frame(height: 0.5).padding(.horizontal, 16)
-                metricRow(label: "HSL Format", value: "H: \(hsl.h)°  S: \(hsl.s)%  L: \(hsl.l)%")
+                metricRow(label: "HSL 格式", value: "H: \(hsl.h)°  S: \(hsl.s)%  L: \(hsl.l)%")
             }
             .background(Color.settingsRowBackground)
             .cornerRadius(14)
